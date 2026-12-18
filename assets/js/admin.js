@@ -159,7 +159,7 @@ function renderProducts(){
 }
 function openProductForm(id){
   const current=id?getProducts().find(product=>product.id===id):null;
-  const product=current||{name:'',brand:'',cat:'chips',origin:'مستورد',price:null,stock:null,badge:'',newArrival:false,sizes:['عبوة فردية','كرتونة'],img:'assets/img/chips-bag.jpg',desc:''};
+  const product=current||{name:'',brand:'',cat:'chips',origin:'مستورد',price:null,stock:null,badge:'',newArrival:false,sizes:[],img:'assets/img/chips-bag.jpg',desc:''};
   const box=document.getElementById('productForm');box.hidden=false;
   box.innerHTML=`<h3>${id?'✏️ تعديل صنف':'＋ صنف جديد'}</h3>
     <form id="pf" class="form-grid" style="margin-top:1rem">
@@ -171,7 +171,7 @@ function openProductForm(id){
       <div class="field"><label>المخزون (اختياري)</label><input name="stock" type="number" min="0" step="1" value="${product.stock??''}" placeholder="اتركه فارغًا للتأكيد عند الطلب"></div>
       <div class="field"><label>شارة قصيرة (اختياري)</label><input name="badge" value="${escapeHTML(product.badge||'')}"></div>
       <div class="field"><label>رابط الصورة</label><input name="img" value="${escapeHTML(product.img||'')}"></div>
-      <div class="field full"><label>أنواع العبوة — افصل بينها بفاصلة</label><input name="sizes" value="${escapeHTML((product.sizes||[]).join(', '))}"></div>
+      <div class="field full"><label>العبوات / الأحجام المتاحة (اختياري، افصل بينها بفاصلة)</label><input name="sizes" value="${escapeHTML((product.sizes||[]).join(', '))}" placeholder="أضفها بعد تأكيدها من سورياكو"></div>
       <div class="field full"><label>وصف الصنف</label><textarea name="desc" rows="3">${escapeHTML(product.desc||'')}</textarea></div>
       <div class="field full check-field"><label><input name="newArrival" type="checkbox" ${product.newArrival?'checked':''}> صنف وصل حديثًا</label></div>
       <div class="field full form-actions"><button type="submit" class="btn btn-green">حفظ الصنف</button><button type="button" class="btn btn-ghost" id="cancelPf">إلغاء</button></div>

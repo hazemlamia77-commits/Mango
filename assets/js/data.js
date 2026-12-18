@@ -3,26 +3,41 @@ const BRAND = {
   name: 'سورياكو',
   instagram: 'https://www.instagram.com/soriaco__homs',
   instagramHandle: '@soriaco__homs',
+  facebook: 'https://www.facebook.com/share/1G9vyTcFEt/',
   phone: '963989104110',
   phoneDisplay: '+963 989 104 110',
   address: 'حمص — طريق حماة، إشارة مسجد خالد بن الوليد',
 };
 
-/* The old demo contained apparel data. Clear only that local preview data once. */
+/* Migrate the one-time apparel demo, then normalize the snack-catalog preview. */
 (function migrateOldCatalog(){
   try{
-    if(localStorage.getItem('soriaco_catalog_version') !== 'snacks-1'){
+    const version=localStorage.getItem('soriaco_catalog_version');
+    if(version!=='snacks-1' && version!=='snacks-2'){
       ['products','orders','messages','cart'].forEach(key=>localStorage.removeItem('soriaco_'+key));
-      localStorage.setItem('soriaco_catalog_version','snacks-1');
+    }else if(version==='snacks-1'){
+      const products=JSON.parse(localStorage.getItem('soriaco_products')||'null');
+      if(Array.isArray(products)){
+        products.forEach(product=>{
+          if(Array.isArray(product.sizes) && product.sizes.length && product.sizes.every(size=>['عبوة فردية','كرتونة','حبة'].includes(size))) product.sizes=[];
+        });
+        localStorage.setItem('soriaco_products',JSON.stringify(products));
+      }
+      const cart=JSON.parse(localStorage.getItem('soriaco_cart')||'null');
+      if(Array.isArray(cart)){
+        cart.forEach(item=>{if(['عبوة فردية','كرتونة','حبة'].includes(item.size)) item.size='تحدد عند التواصل';});
+        localStorage.setItem('soriaco_cart',JSON.stringify(cart));
+      }
     }
+    localStorage.setItem('soriaco_catalog_version','snacks-2');
   }catch(_e){}
 })();
 
 const CATEGORIES = [
-  { id:'chips', name:'شيبس ومقرمشات', img:'assets/img/chips-bag.jpg' },
-  { id:'chocolate', name:'شوكولاتة', img:'assets/img/chocolate.jpg' },
-  { id:'biscuits', name:'بسكويت وحلويات', img:'assets/img/biscuits.jpg' },
-  { id:'noodles', name:'نودلز وأطعمة سريعة', img:'assets/img/noodles.jpg' },
+  { id:'chips', name:'شيبس ومقرمشات', icon:'🍟', img:'assets/img/chips-bag.jpg' },
+  { id:'chocolate', name:'شوكولاتة', icon:'🍫', img:'assets/img/chocolate.jpg' },
+  { id:'biscuits', name:'بسكويت وحلويات', icon:'🍪', img:'assets/img/biscuits.jpg' },
+  { id:'noodles', name:'نودلز وأطعمة سريعة', icon:'🍜', img:'assets/img/noodles.jpg' },
 ];
 
 /* Prices and stock are intentionally unfilled until SORIACO supplies its live list. */
@@ -30,61 +45,61 @@ const DEFAULT_PRODUCTS = [
   {
     id:1, name:'برينجلز — تشكيلة نكهات', brand:'Pringles', cat:'chips', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:'تشكيلة مستوردة',
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/pringles.jpg',
+    img:'assets/img/pringles.jpg',
     desc:'رقائق برينجلز المكدسة والمقرمشة. تتوفر النكهات والعبوات حسب الدفعة؛ تواصل معنا لتأكيد التشكيلة والسعر.'
   },
   {
     id:2, name:'مقرمشات مستوردة — تشكيلة متنوعة', brand:'تشكيلة سورياكو', cat:'chips', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:null,
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/chips-spicy.jpg',
+    img:'assets/img/chips-spicy.jpg',
     desc:'أصناف شيبس ومقرمشات مستوردة. العلامات والنكهات وأحجام العبوات تتأكد حسب الشحنة المتوفرة.'
   },
   {
     id:3, name:'شيبس بطاطا — تشكيلة مستوردة', brand:'تشكيلة سورياكو', cat:'chips', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:null,
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/chips-bag.jpg',
+    img:'assets/img/chips-bag.jpg',
     desc:'أصناف متنوعة من رقائق البطاطا المستوردة. أرسل طلبك لنوافيك بالعلامات والنكهات المتوفرة حاليًا.'
   },
   {
     id:4, name:'مقرمشات خفيفة — خيارات متعددة', brand:'تشكيلة سورياكو', cat:'chips', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:null,
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/chips-cheese.jpg',
+    img:'assets/img/chips-cheese.jpg',
     desc:'أصناف مقرمشات خفيفة ضمن تشكيلة المنتجات الغذائية المستوردة لدى سورياكو. اسألنا عن العلامة التجارية والعبوة المتوفرة.'
   },
   {
     id:5, name:'سنيكرز — شوكولاتة بالفول السوداني', brand:'Snickers', cat:'chocolate', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:'وصول حديث', newArrival:true,
-    sizes:['حبة','كرتونة'], img:'assets/img/chocolate.jpg',
+    img:'assets/img/chocolate.jpg',
     desc:'شوكولاتة سنيكرز الشهيرة. أعلن حساب سورياكو عن وصول شحنة جديدة؛ تواصل لتأكيد الكمية والسعر الحالي.'
   },
   {
     id:6, name:'مارس — شوكولاتة بالكراميل', brand:'Mars', cat:'chocolate', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:'وصول حديث', newArrival:true,
-    sizes:['حبة','كرتونة'], img:'assets/img/chocolate.jpg',
+    img:'assets/img/chocolate.jpg',
     desc:'ألواح مارس بالشوكولاتة والكراميل. أعلن حساب سورياكو عن وصول شحنة؛ الكميات والأسعار تؤكد عند التواصل.'
   },
   {
     id:7, name:'منتجات ETİ التركية — تشكيلة', brand:'ETİ', cat:'biscuits', origin:'تركيا',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:'تركي',
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/biscuits.jpg',
+    img:'assets/img/biscuits.jpg',
     desc:'تشكيلة من منتجات ETİ التركية ضمن البضائع التي تصل إلى سورياكو. الأصناف والعبوات تختلف بحسب الشحنة.'
   },
   {
     id:8, name:'إندومي كوري — نودلز', brand:'Indomie', cat:'noodles', origin:'كوريا',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:'كوري',
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/noodles.jpg',
+    img:'assets/img/noodles.jpg',
     desc:'نودلز كورية سريعة التحضير؛ أعلن حساب سورياكو عن وصولها إلى المستودعات. تواصل لتأكيد النكهة والتوفر.'
   },
   {
     id:9, name:'شوكولاتة وحلويات مستوردة', brand:'تشكيلة سورياكو', cat:'chocolate', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:null,
-    sizes:['حبة','كرتونة'], img:'assets/img/chocolate.jpg',
+    img:'assets/img/chocolate.jpg',
     desc:'أصناف متنوعة من الحلويات والشوكولاتة المستوردة. اطلب قائمة المنتجات المتاحة وأسعار الجملة.'
   },
   {
     id:10, name:'بسكويت مستورد — تشكيلة', brand:'تشكيلة سورياكو', cat:'biscuits', origin:'مستورد',
     price:null, oldPrice:null, rating:0, reviews:0, stock:null, badge:null,
-    sizes:['عبوة فردية','كرتونة'], img:'assets/img/biscuits.jpg',
+    img:'assets/img/biscuits.jpg',
     desc:'بسكويت وحلويات ضمن تشكيلة المواد الغذائية المستوردة. الصور توضيحية وقد تختلف العبوة حسب المنتج المتوفر.'
   },
 ];
