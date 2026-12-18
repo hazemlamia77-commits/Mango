@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المتجر | SORIACO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>🛍️ المتجر</h1>
+        <p>تصفح جميع منتجات SORIACO واستخدم الفلاتر للوصول لما يناسبك</p>
+        <div class="crumbs"><a href="index.html">الرئيسية</a> ← المتجر</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container shop-layout">
+        <!-- Filters -->
+        <aside class="filters">
+          <h3>🔎 الفلاتر <button id="resetFilters">إعادة تعيين</button></h3>
+          <div class="f-group">
+            <h4>الفئة</h4>
+            <div id="fCats"></div>
+          </div>
+          <div class="f-group">
+            <h4>السعر</h4>
+            <div class="range-wrap">
+              <input type="range" id="fPrice" min="10" max="100" value="100">
+              <span class="range-val" id="fPriceVal">حتى $100</span>
+            </div>
+          </div>
+          <div class="f-group">
+            <h4>المقاس</h4>
+            <div class="size-chips" id="fSizes"></div>
+          </div>
+          <div class="f-group">
+            <h4>اللون</h4>
+            <div class="color-dots" id="fColors"></div>
+          </div>
+          <div class="f-group">
+            <label><input type="checkbox" id="fSale"> العروض والخصومات فقط 🔥</label>
+          </div>
+        </aside>
+
+        <!-- Products -->
+        <div>
+          <div class="shop-toolbar">
+            <span class="results" id="resultsCount"></span>
+            <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+              <div class="search-box"><span>🔍</span><input type="search" id="fSearch" placeholder="ابحث عن منتج..."></div>
+              <select id="fSort">
+                <option value="featured">الأكثر تميزًا</option>
+                <option value="price-asc">السعر: من الأقل</option>
+                <option value="price-desc">السعر: من الأعلى</option>
+                <option value="rating">الأعلى تقييمًا</option>
+                <option value="name">الاسم أ-ي</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="productsGrid"></div>
+          <div class="empty-state" id="emptyState" style="display:none">
+            <div class="big">🔍</div>
+            <h2>لا توجد نتائج مطابقة</h2>
+            <p style="margin:.6rem 0 1.2rem">جرّب تعديل الفلاتر أو كلمة البحث</p>
+            <button class="btn btn-primary" onclick="document.getElementById('resetFilters').click()">إعادة تعيين الفلاتر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    renderChrome('shop');
+    initShop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SORIACO | متجر الملابس العصرية — حمص</title>
+<meta name="description" content="SORIACO — علامة سورية من حمص. ملابس عصرية بجودة عالية: هوديز، تيشيرتات، جواكيت وإكسسوارات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="container hero-grid">
+        <div>
+          <h1>أسلوبك يبدأ من هنا<br><span class="grad">SORIACO — أناقة بلا حدود</span></h1>
+          <p class="lead">علامة سورية من مدينة حمص، نصمم لك ملابس عصرية بخامات فاخرة وألوان مستوحاة من هويتنا. اكتشف تشكيلتنا الجديدة الآن.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="shop.html">🛍️ تسوق الآن</a>
+            <a class="btn btn-outline" href="about.html">تعرف علينا</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>+2,500</b><span>عميل سعيد</span></div>
+            <div><b>4.8⭐</b><span>تقييم العملاء</span></div>
+            <div><b>48 ساعة</b><span>شحن سريع</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <canvas id="hero3d"></canvas>
+          <div class="hero-card">
+            <img src="assets/img/hoodie-cyan.jpg" alt="هودي سماوي">
+            <div><b>هودي SORIACO سماوي</b><span>$45 فقط 🔥</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><span class="tag">تصفح حسب الفئة</span><h2>فئات المنتجات</h2><p>اختر فئتك المفضلة واكتشف أحدث التصاميم</p></div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section" style="background:#fff">
+      <div class="container">
+        <div class="section-head reveal"><span class="tag">مختارات مميزة</span><h2>منتجاتنا المميزة</h2><p>أكثر المنتجات طلبًا هذا الموسم</p></div>
+        <div class="products-grid" id="featuredGrid"></div>
+        <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-green" href="shop.html">عرض جميع المنتجات ←</a></div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal"><span class="tag">لماذا SORIACO؟</span><h2>مميزاتنا</h2></div>
+        <div class="features">
+          <div class="feature reveal"><div class="ic">🚚</div><h3>شحن سريع</h3><p>توصيل خلال 2–5 أيام لجميع المحافظات</p></div>
+          <div class="feature reveal"><div class="ic">💵</div><h3>دفع عند الاستلام</h3><p>ادفع نقدًا أو بالبطاقة عند وصول طلبك</p></div>
+          <div class="feature reveal"><div class="ic">↩️</div><h3>استرجاع سهل</h3><p>إرجاع واستبدال خلال 14 يومًا بكل سهولة</p></div>
+          <div class="feature reveal"><div class="ic">⭐</div><h3>جودة مضمونة</h3><p>خامات فاخرة مختارة بعناية لكل قطعة</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="banner reveal">
+          <div>
+            <h2>خصم 15% على أول طلب 🎉<br>استخدم كود: SORIACO15</h2>
+            <p>لفترة محدودة — لا تفوّت الفرصة لتجديد خزانتك بأفضل الأسعار</p>
+            <a class="btn" href="shop.html">تسوق العروض الآن</a>
+          </div>
+          <div id="bannerLogo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="background:#fff">
+      <div class="container">
+        <div class="section-head reveal"><span class="tag">آراء عملائنا</span><h2>ماذا يقولون عنا؟</h2></div>
+        <div class="testi-grid">
+          <div class="testi reveal"><div class="stars">★★★★★</div><p>جودة الهودي فاقت توقعاتي، الخامة ثقيلة والقصّة ممتازة. التوصيل وصل خلال يومين فقط!</p><div class="who"><div class="avatar">أ</div><div><b>أحمد الحمصي</b><span>حمص</span></div></div></div>
+          <div class="testi reveal"><div class="stars">★★★★★</div><p>تعامل راقٍ وخدمة عملاء سريعة. طلبت الجاكيت ووصلني بجودة رائعة، أنصح الجميع بالتجربة.</p><div class="who"><div class="avatar" style="background:linear-gradient(135deg,#1E8E4E,#29B6D8)">س</div><div><b>سارة العلي</b><span>دمشق</span></div></div></div>
+          <div class="testi reveal"><div class="stars">★★★★★</div><p>أفضل متجر محلي جرّبته. الأسعار مناسبة والمنتجات أصلية. الكاب السماوي صار قطعة أساسية عندي.</p><div class="who"><div class="avatar" style="background:linear-gradient(135deg,#29B6D8,#0B2A3A)">م</div><div><b>محمد خالد</b><span>حلب</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter reveal">
+          <h2>📬 اشترك في نشرتنا</h2>
+          <p>كن أول من يعرف عن التشكيلات الجديدة والعروض الحصرية</p>
+          <form id="newsletterForm">
+            <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
+            <button class="btn btn-primary" type="submit">اشترك الآن</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/three-hero.js"></script>
+  <script>
+    renderChrome('home');
+    initHome();
+    initNewsletter();
+    initReveal();
+    document.getElementById('bannerLogo').innerHTML = `<div class="big-logo">${logoSVG('mark')}</div>`;
+  </script>
+</body>
+</html>

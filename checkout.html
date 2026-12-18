@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الشراء | SORIACO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+</head>
+<body>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>💳 إتمام الشراء</h1>
+        <p>أدخل بيانات التوصيل وطريقة الدفع</p>
+        <div class="crumbs"><a href="index.html">الرئيسية</a> ← <a href="cart.html">السلة</a> ← إتمام الشراء</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container cart-layout" id="checkoutWrap">
+        <form class="form-card" id="checkoutForm">
+          <h3 style="margin-bottom:1.2rem">📍 بيانات التوصيل</h3>
+          <div class="form-grid">
+            <div class="field"><label>الاسم الكامل *</label><input name="name" required placeholder="مثال: أحمد محمد"></div>
+            <div class="field"><label>رقم الهاتف *</label><input name="phone" required placeholder="+963 9XX XXX XXX" dir="ltr" style="text-align:right"></div>
+            <div class="field"><label>المحافظة *</label>
+              <select name="city" required>
+                <option value="">اختر المحافظة</option>
+                <option>حمص</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option>
+                <option>اللاذقية</option><option>طرطوس</option><option>حماة</option><option>إدلب</option>
+                <option>دير الزور</option><option>الرقة</option><option>الحسكة</option><option>درعا</option>
+                <option>السويداء</option><option>القنيطرة</option>
+              </select>
+            </div>
+            <div class="field"><label>العنوان بالتفصيل *</label><input name="address" required placeholder="الحي، الشارع، رقم البناء"></div>
+            <div class="field full"><label>ملاحظات (اختياري)</label><textarea name="notes" rows="2" placeholder="أي تفاصيل إضافية عن التوصيل..."></textarea></div>
+          </div>
+          <h3 style="margin:1.6rem 0 1rem">💰 طريقة الدفع</h3>
+          <div class="pay-methods">
+            <label><input type="radio" name="pay" value="cash" checked> 💵 نقدًا عند الاستلام</label>
+            <label><input type="radio" name="pay" value="card"> 💳 بطاقة ائتمانية</label>
+          </div>
+          <button class="btn btn-green btn-block" type="submit" style="margin-top:1.6rem;font-size:1.1rem">✅ تأكيد الطلب</button>
+        </form>
+        <aside class="summary">
+          <h3>🧾 طلبك</h3>
+          <div id="coItems"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    renderChrome('shop');
+    initCheckout();
+  </script>
+</body>
+</html>
