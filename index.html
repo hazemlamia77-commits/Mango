@@ -1,125 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SORIACO | متجر الملابس العصرية — حمص</title>
-<meta name="description" content="SORIACO — علامة سورية من حمص. ملابس عصرية بجودة عالية: هوديز، تيشيرتات، جواكيت وإكسسوارات.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سورياكو | شيبس وحلويات مستوردة بالجملة والمفرق</title>
+<meta name="description" content="سورياكو — متجر وموزع مواد غذائية مستوردة في حمص. شيبس، شوكولاتة، منتجات ETİ ونودلز كورية. اطلب عرض سعر للجملة والمفرق.">
+<meta name="theme-color" content="#29B6D8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/food-store.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 92 27v46L50 96 8 73V27z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36H40a9 9 0 0 0 0 18h18a9 9 0 0 1 0 18H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
 </head>
 <body>
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="cloud c1"></div><div class="cloud c2"></div>
-      <div class="container hero-grid">
-        <div>
-          <h1>أسلوبك يبدأ من هنا<br><span class="grad">SORIACO — أناقة بلا حدود</span></h1>
-          <p class="lead">علامة سورية من مدينة حمص، نصمم لك ملابس عصرية بخامات فاخرة وألوان مستوحاة من هويتنا. اكتشف تشكيلتنا الجديدة الآن.</p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="shop.html">🛍️ تسوق الآن</a>
-            <a class="btn btn-outline" href="about.html">تعرف علينا</a>
+<main>
+  <section class="hero food-hero">
+    <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> من حمص — نكهات من حول العالم</span>
+        <h1>قرمشة تفرّحك،<br><span class="grad">وتشكيلة ترضي الكل.</span></h1>
+        <p class="lead">شيبس ومقرمشات، شوكولاتة، بسكويت ومنتجات مستوردة — تشكيلة سورياكو للتجار والعائلات، بالجملة والمفرق.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="shop.html">🍿 اكتشف التشكيلة</a>
+          <a class="btn btn-outline" href="https://wa.me/963989104110?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A7%D9%83%D9%88%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">اطلب أسعار الجملة ↗</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>16,186</b><span>متابع على إنستغرام</span></div>
+          <div><b>جملة + مفرق</b><span>للمتاجر والعائلات</span></div>
+          <div><b>حمص</b><span>طريق حماة</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-label="تصميم ثلاثي الأبعاد لكيس شيبس">
+        <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+        <span class="floating-chip chip-a">✦</span><span class="floating-chip chip-b">✦</span><span class="floating-chip chip-c">✦</span>
+        <div class="hero-pouch" id="heroPouch">
+          <div class="pouch-side"></div>
+          <div class="pouch-top"></div>
+          <div class="pouch-front">
+            <span class="pouch-brand">SORI<span>ACO</span></span>
+            <span class="pouch-subtitle">SNACKS · IMPORTED FOOD</span>
+            <div class="pouch-bowl"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="pouch-product">CRUNCH TIME</span>
+            <span class="pouch-flavour">TASTE THE GOOD STUFF</span>
           </div>
-          <div class="hero-stats">
-            <div><b>+2,500</b><span>عميل سعيد</span></div>
-            <div><b>4.8⭐</b><span>تقييم العملاء</span></div>
-            <div><b>48 ساعة</b><span>شحن سريع</span></div>
-          </div>
         </div>
-        <div class="hero-visual">
-          <canvas id="hero3d"></canvas>
-          <div class="hero-card">
-            <img src="assets/img/hoodie-cyan.jpg" alt="هودي سماوي">
-            <div><b>هودي SORIACO سماوي</b><span>$45 فقط 🔥</span></div>
-          </div>
+        <div class="hero-card">
+          <img src="assets/img/chocolate.jpg" alt="صورة توضيحية للشوكولاتة">
+          <div><b>وصولات جديدة</b><span>سنيكرز · مارس</span></div><span class="hero-card-spark">✦</span>
         </div>
+        <span class="hero-visual-note">تصميم تصوّري — صور المنتجات الفعلية تُضاف من سورياكو</span>
       </div>
-    </section>
+    </div>
+    <div class="hero-bottom-line"></div>
+  </section>
 
-    <!-- CATEGORIES -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal"><span class="tag">تصفح حسب الفئة</span><h2>فئات المنتجات</h2><p>اختر فئتك المفضلة واكتشف أحدث التصاميم</p></div>
-        <div class="cat-grid" id="catGrid"></div>
+  <section class="section category-section">
+    <div class="container">
+      <div class="section-head reveal"><span class="tag">تسوّق حسب الفئة</span><h2>وش نفسك فيه اليوم؟</h2><p>اختَر فئتك، أو اطلب منّا كتالوج المنتجات المتاحة.</p></div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <section class="section featured-section">
+    <div class="container">
+      <div class="section-head reveal"><span class="tag">من تشكيلة سورياكو</span><h2>أصناف تستاهل التجربة</h2><p>منتجات ظهرت ضمن وصولات سورياكو — اسألنا عن العبوة والنكهة والتوفر.</p></div>
+      <div class="products-grid" id="featuredGrid"></div>
+      <p class="catalog-disclaimer">الصور المعروضة توضيحية وليست صور العبوات التجارية الأصلية. المنتجات والأسعار والتوفر تؤكد مباشرةً مع سورياكو.</p>
+      <div class="center-action"><a class="btn btn-green" href="shop.html">عرض كامل الكتالوج ←</a></div>
+    </div>
+  </section>
+
+  <section class="section wholesale-section">
+    <div class="container wholesale-grid">
+      <div class="wholesale-copy reveal">
+        <span class="tag">لأصحاب المحلات والسوبرماركت</span>
+        <h2>تشتري بالجملة؟<br><span>خلّ طلبك علينا.</span></h2>
+        <p>اجمع الأصناف والعبوات التي تهمك في قائمة واحدة، وأرسلها لفريق سورياكو. نؤكد السعر والتوفر والكمية المناسبة قبل اعتماد الطلب.</p>
+        <a class="btn btn-primary" href="shop.html">ابدأ تجهيز طلبك <span>←</span></a>
       </div>
-    </section>
-
-    <!-- FEATURED -->
-    <section class="section" style="background:#fff">
-      <div class="container">
-        <div class="section-head reveal"><span class="tag">مختارات مميزة</span><h2>منتجاتنا المميزة</h2><p>أكثر المنتجات طلبًا هذا الموسم</p></div>
-        <div class="products-grid" id="featuredGrid"></div>
-        <div style="text-align:center;margin-top:2.4rem"><a class="btn btn-green" href="shop.html">عرض جميع المنتجات ←</a></div>
+      <div class="wholesale-points">
+        <article class="wholesale-point reveal"><span>01</span><div><b>تشكيلة متنوعة</b><p>شيبس، شوكولاتة، بسكويت ونودلز مستوردة.</p></div><i>🍿</i></article>
+        <article class="wholesale-point reveal"><span>02</span><div><b>جملة ومفرق</b><p>أخبرنا إذا كنت متجرًا أو تشتري للاستخدام الشخصي.</p></div><i>📦</i></article>
+        <article class="wholesale-point reveal"><span>03</span><div><b>سعر حسب الطلب</b><p>الأسعار والكميات تتغير بحسب الشحنة؛ نرسل لك التأكيد قبل الشراء.</p></div><i>💬</i></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FEATURES -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal"><span class="tag">لماذا SORIACO؟</span><h2>مميزاتنا</h2></div>
-        <div class="features">
-          <div class="feature reveal"><div class="ic">🚚</div><h3>شحن سريع</h3><p>توصيل خلال 2–5 أيام لجميع المحافظات</p></div>
-          <div class="feature reveal"><div class="ic">💵</div><h3>دفع عند الاستلام</h3><p>ادفع نقدًا أو بالبطاقة عند وصول طلبك</p></div>
-          <div class="feature reveal"><div class="ic">↩️</div><h3>استرجاع سهل</h3><p>إرجاع واستبدال خلال 14 يومًا بكل سهولة</p></div>
-          <div class="feature reveal"><div class="ic">⭐</div><h3>جودة مضمونة</h3><p>خامات فاخرة مختارة بعناية لكل قطعة</p></div>
-        </div>
+  <section class="section company-strip">
+    <div class="container company-card reveal">
+      <div class="company-image"><img src="assets/img/warehouse.jpg" alt="صورة توضيحية لمستودع مواد غذائية"></div>
+      <div class="company-copy"><span class="tag">سورياكو — حمص</span><h2>أصلي وبس.</h2>
+        <p>شركة سورياكو للمواد الغذائية المستوردة، عنوانها في حمص على طريق حماة قرب إشارة مسجد خالد بن الوليد. تابعوا آخر الوصولات والعروض على إنستغرام.</p>
+        <div class="company-links"><a class="btn btn-green" href="https://www.instagram.com/soriaco__homs" target="_blank" rel="noopener">تابعوا سورياكو على إنستغرام ↗</a><a class="text-link" href="about.html">اقرأ عن الشركة</a></div>
+        <small>الصورة توضيحية، وتُستبدل بصورة المستودع الفعلية عند توفرها.</small>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- BANNER -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="banner reveal">
-          <div>
-            <h2>خصم 15% على أول طلب 🎉<br>استخدم كود: SORIACO15</h2>
-            <p>لفترة محدودة — لا تفوّت الفرصة لتجديد خزانتك بأفضل الأسعار</p>
-            <a class="btn" href="shop.html">تسوق العروض الآن</a>
-          </div>
-          <div id="bannerLogo"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="section" style="background:#fff">
-      <div class="container">
-        <div class="section-head reveal"><span class="tag">آراء عملائنا</span><h2>ماذا يقولون عنا؟</h2></div>
-        <div class="testi-grid">
-          <div class="testi reveal"><div class="stars">★★★★★</div><p>جودة الهودي فاقت توقعاتي، الخامة ثقيلة والقصّة ممتازة. التوصيل وصل خلال يومين فقط!</p><div class="who"><div class="avatar">أ</div><div><b>أحمد الحمصي</b><span>حمص</span></div></div></div>
-          <div class="testi reveal"><div class="stars">★★★★★</div><p>تعامل راقٍ وخدمة عملاء سريعة. طلبت الجاكيت ووصلني بجودة رائعة، أنصح الجميع بالتجربة.</p><div class="who"><div class="avatar" style="background:linear-gradient(135deg,#1E8E4E,#29B6D8)">س</div><div><b>سارة العلي</b><span>دمشق</span></div></div></div>
-          <div class="testi reveal"><div class="stars">★★★★★</div><p>أفضل متجر محلي جرّبته. الأسعار مناسبة والمنتجات أصلية. الكاب السماوي صار قطعة أساسية عندي.</p><div class="who"><div class="avatar" style="background:linear-gradient(135deg,#29B6D8,#0B2A3A)">م</div><div><b>محمد خالد</b><span>حلب</span></div></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section class="section">
-      <div class="container">
-        <div class="newsletter reveal">
-          <h2>📬 اشترك في نشرتنا</h2>
-          <p>كن أول من يعرف عن التشكيلات الجديدة والعروض الحصرية</p>
-          <form id="newsletterForm">
-            <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
-            <button class="btn btn-primary" type="submit">اشترك الآن</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/three-hero.js"></script>
-  <script>
-    renderChrome('home');
-    initHome();
-    initNewsletter();
-    initReveal();
-    document.getElementById('bannerLogo').innerHTML = `<div class="big-logo">${logoSVG('mark')}</div>`;
-  </script>
+  <section class="section contact-cta-section">
+    <div class="container contact-cta reveal"><div><span class="tag">جاهز تطلب؟</span><h2>اسألنا عن السعر والتوفر.</h2><p>أرسل لنا قائمة الأصناف، أو تواصل مباشرةً مع فريق سورياكو.</p></div>
+      <div class="contact-cta-actions"><a class="btn btn-primary" href="https://wa.me/963989104110" target="_blank" rel="noopener">واتساب <span>↗</span></a><a class="btn btn-outline" href="tel:+963989104110">اتصل الآن</a></div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js"></script><script src="assets/js/app.js"></script><script src="assets/js/hero-3d.js"></script>
+<script>renderChrome('home');initHome();initReveal();</script>
 </body>
 </html>

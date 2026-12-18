@@ -1,328 +1,236 @@
-/* ============ SORIACO — CRM System ============ */
-
-/* ---------- Auth ---------- */
-function hash(str){ let h=0; for(let i=0;i<str.length;i++){ h=(h<<5)-h+str.charCodeAt(i); h|=0; } return 'h'+Math.abs(h); }
+/* ============ SORIACO — CRM / wholesale requests ============ */
+function hash(str){ let h=0; for(let i=0;i<str.length;i++){h=(h<<5)-h+str.charCodeAt(i);h|=0;} return 'h'+Math.abs(h); }
 function getCreds(){
-  let c = store.get('creds', null);
-  if(!c){ c = { user:'admin', pass: hash('soriaco2025') }; store.set('creds', c); }
-  return c;
+  let credentials=store.get('creds',null);
+  if(!credentials){credentials={user:'admin',pass:hash('soriaco2025')};store.set('creds',credentials);}
+  return credentials;
 }
-function isLoggedIn(){ return sessionStorage.getItem('soriaco_admin') === '1'; }
-function requireAuth(){ if(!isLoggedIn()){ location.href = 'admin-login.html'; return false; } return true; }
+function isLoggedIn(){return sessionStorage.getItem('soriaco_admin')==='1';}
+function requireAuth(){if(!isLoggedIn()){location.href='admin-login.html';return false;}return true;}
 
 function initLogin(){
-  const form = document.getElementById('loginForm');
-  if(!form) return;
-  if(isLoggedIn()){ location.href = 'admin.html'; return; }
-  form.addEventListener('submit', e=>{
-    e.preventDefault();
-    const creds = getCreds();
-    const u = form.username.value.trim(), p = form.password.value;
-    if(u === creds.user && hash(p) === creds.pass){
-      sessionStorage.setItem('soriaco_admin','1');
-      toast('👋 مرحبًا بك في لوحة تحكم SORIACO');
-      setTimeout(()=> location.href = 'admin.html', 600);
-    } else {
-      document.getElementById('loginError').style.display = 'block';
-    }
+  const form=document.getElementById('loginForm');if(!form)return;
+  if(isLoggedIn()){location.href='admin.html';return;}
+  form.addEventListener('submit',event=>{
+    event.preventDefault();const credentials=getCreds();
+    if(form.username.value.trim()===credentials.user && hash(form.password.value)===credentials.pass){
+      sessionStorage.setItem('soriaco_admin','1');location.href='admin.html';
+    }else{document.getElementById('loginError').style.display='block';}
   });
 }
 
-/* ---------- Admin shell ---------- */
-const STATUS = {
-  new:{label:'جديد', cls:'st-new'},
-  processing:{label:'قيد المعالجة', cls:'st-processing'},
-  shipped:{label:'تم الشحن', cls:'st-shipped'},
-  delivered:{label:'تم التوصيل', cls:'st-delivered'},
-  cancelled:{label:'ملغي', cls:'st-cancelled'},
+const STATUS={
+  new:{label:'استفسار جديد',cls:'st-new'},
+  processing:{label:'قيد التواصل',cls:'st-processing'},
+  shipped:{label:'أُرسل عرض السعر',cls:'st-shipped'},
+  delivered:{label:'تمت المتابعة',cls:'st-delivered'},
+  cancelled:{label:'مغلق',cls:'st-cancelled'},
 };
-
-function adminShell(active){
-  const orders = getOrders();
-  const newCount = orders.filter(o=>o.status==='new').length;
-  document.body.insertAdjacentHTML('afterbegin', `
-    <div class="admin-shell">
-      <aside class="admin-side">
-        <a class="logo" href="index.html">${logoSVG()}<span><b style="color:#29B6D8">SORI</b><span style="color:#2FBF71">ACO</span></span></a>
-        <nav>
-          <a href="admin.html" class="${active==='dash'?'active':''}">📊 لوحة المعلومات</a>
-          <a href="admin.html#orders" class="${active==='orders'?'active':''}">🧾 الطلبات ${newCount?`<span class="badge">${newCount}</span>`:''}</a>
-          <a href="admin.html#customers" class="${active==='customers'?'active':''}">👥 العملاء</a>
-          <a href="admin.html#products" class="${active==='products'?'active':''}">📦 المنتجات</a>
-          <a href="admin.html#messages" class="${active==='messages'?'active':''}">✉️ الرسائل</a>
-          <a href="admin.html#settings" class="${active==='settings'?'active':''}">⚙️ الإعدادات</a>
-          <a href="index.html">🏠 عرض المتجر</a>
-          <a href="#" id="logoutBtn">🚪 تسجيل الخروج</a>
-        </nav>
-      </aside>
-      <main class="admin-main" id="adminMain"></main>
-    </div>`);
-  document.getElementById('logoutBtn').addEventListener('click', e=>{
-    e.preventDefault();
-    sessionStorage.removeItem('soriaco_admin');
-    location.href = 'admin-login.html';
+function orderStatus(order){return STATUS[order.status]||STATUS.new;}
+function adminShell(){
+  document.body.insertAdjacentHTML('afterbegin',`<div class="admin-shell">
+    <aside class="admin-side">
+      <a class="logo" href="index.html">${logoSVG()}<span class="logo-word"><span><b style="color:#29B6D8">SORI</b><strong style="color:#2FBF71">ACO</strong></span><small>نظام سورياكو</small></span></a>
+      <nav>
+        <a href="admin.html">📊 نظرة عامة</a>
+        <a href="admin.html#orders">🧾 طلبات الأسعار <span class="badge" id="newOrderCount">0</span></a>
+        <a href="admin.html#customers">👥 العملاء والمتاجر</a>
+        <a href="admin.html#products">📦 المنتجات</a>
+        <a href="admin.html#messages">✉️ الرسائل</a>
+        <a href="admin.html#settings">⚙️ الإعدادات</a>
+        <a href="index.html">🏠 عرض المتجر</a>
+        <a href="#" id="logoutBtn">🚪 تسجيل الخروج</a>
+      </nav>
+    </aside>
+    <main class="admin-main" id="adminMain"></main>
+  </div>`);
+  const count=getOrders().filter(order=>order.status==='new').length;
+  const badge=document.getElementById('newOrderCount');if(count)badge.textContent=count;else badge.remove();
+  document.getElementById('logoutBtn').addEventListener('click',event=>{
+    event.preventDefault();sessionStorage.removeItem('soriaco_admin');location.href='admin-login.html';
   });
 }
 
-function showSection(name){
-  document.querySelectorAll('.admin-section').forEach(s=>s.style.display='none');
-  const el = document.getElementById('sec-'+name);
-  if(el) el.style.display='block';
-  document.querySelectorAll('.admin-side nav a').forEach(a=>{
-    a.classList.toggle('active', a.getAttribute('href') === 'admin.html#'+name || (name==='dash' && a.getAttribute('href')==='admin.html'));
-  });
-}
-
-/* ---------- Dashboard ---------- */
 function renderDashboard(){
-  const orders = getOrders();
-  const products = getProducts();
-  const revenue = orders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+o.total,0);
-  const customers = new Set(orders.map(o=>o.phone)).size;
-  const lowStock = products.filter(p=>p.stock<=5).length;
-  const main = document.getElementById('adminMain');
-  main.innerHTML = `
-    <div class="admin-top"><h1>📊 لوحة المعلومات</h1><span style="color:var(--muted)">${new Date().toLocaleDateString('ar-SY',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</span></div>
+  const orders=getOrders(), products=getProducts();
+  const newOrders=orders.filter(order=>order.status==='new').length;
+  const customers=new Set(orders.map(order=>order.phone).filter(Boolean)).size;
+  const lowStock=products.filter(product=>product.stock!==null && product.stock!==undefined && Number(product.stock)<=5).length;
+  const main=document.getElementById('adminMain');
+  main.innerHTML=`
+    <div class="admin-top"><h1>📊 نظرة عامة</h1><span style="color:var(--muted)">${new Date().toLocaleDateString('ar-SY',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</span></div>
     <div class="stat-grid">
-      <div class="stat-card"><div class="ic">💰</div><b>${money(revenue)}</b><span>إجمالي المبيعات</span></div>
-      <div class="stat-card"><div class="ic">🧾</div><b>${orders.length}</b><span>عدد الطلبات</span></div>
-      <div class="stat-card"><div class="ic">👥</div><b>${customers}</b><span>عدد العملاء</span></div>
-      <div class="stat-card"><div class="ic">📦</div><b>${products.length}</b><span>المنتجات ${lowStock?`• <span style="color:#E4572E;font-weight:700">${lowStock} منخفضة المخزون</span>`:''}</span></div>
+      <div class="stat-card"><div class="ic">🧾</div><b>${orders.length}</b><span>طلبات عروض الأسعار</span></div>
+      <div class="stat-card"><div class="ic">🔔</div><b>${newOrders}</b><span>طلبات جديدة تحتاج متابعة</span></div>
+      <div class="stat-card"><div class="ic">👥</div><b>${customers}</b><span>عملاء ومتاجر مسجلة</span></div>
+      <div class="stat-card"><div class="ic">📦</div><b>${products.length}</b><span>صنف في الكتالوج${lowStock?` · ${lowStock} منخفض المخزون`:''}</span></div>
     </div>
-    <div class="panel"><h3>📈 مبيعات آخر 7 أيام</h3><div class="chart-wrap"><div class="chart" id="salesChart"></div></div></div>
-    <div class="panel"><h3>🕐 أحدث الطلبات</h3>
-      <table class="tbl"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المدينة</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
-      <tbody>${orders.slice(0,5).map(o=>`<tr><td><b>${o.id}</b></td><td>${o.customer}</td><td>${o.city}</td><td>${money(o.total)}</td><td><span class="status ${STATUS[o.status].cls}">${STATUS[o.status].label}</span></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد طلبات بعد</td></tr>'}</tbody></table>
-    </div>`;
-  // chart
-  const days = [...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-(6-i)); return d.toISOString().slice(0,10); });
-  const vals = days.map(d=> orders.filter(o=>o.date===d && o.status!=='cancelled').reduce((s,o)=>s+o.total,0));
-  const max = Math.max(...vals, 1);
-  document.getElementById('salesChart').innerHTML = vals.map((v,i)=>
-    `<div class="bar" style="height:${Math.max(4, v/max*100)}%" title="${money(v)}"><span>${days[i].slice(5)}</span></div>`).join('');
+    <div class="panel"><h3>📈 طلبات الاستفسار خلال آخر 7 أيام</h3><div class="chart-wrap"><div class="chart" id="requestChart"></div></div></div>
+    <div class="panel"><h3>🕐 أحدث الاستفسارات</h3>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th>رقم الطلب</th><th>العميل / المتجر</th><th>المدينة</th><th>الأصناف</th><th>الحالة</th></tr></thead>
+      <tbody>${orders.slice(0,5).map(order=>`<tr><td><b>${escapeHTML(order.id)}</b></td><td>${escapeHTML(order.business||order.customer)}</td><td>${escapeHTML(order.city||'—')}</td><td>${(order.items||[]).length}</td><td><span class="status ${orderStatus(order).cls}">${orderStatus(order).label}</span></td></tr>`).join('')||'<tr><td colspan="5" class="table-empty">لا توجد طلبات بعد</td></tr>'}</tbody></table></div>
+    </div>
+    <div class="notice-box">ℹ️ نسخة العرض تحفظ طلبات الموقع داخل هذا المتصفح. لاستقبال الطلبات من أجهزة العملاء فعليًا، يلزم ربط المتجر بخادم وقاعدة بيانات.</div>`;
+  const days=[...Array(7)].map((_,index)=>{const day=new Date();day.setDate(day.getDate()-(6-index));return day.toISOString().slice(0,10);});
+  const values=days.map(date=>orders.filter(order=>order.date===date).length), max=Math.max(...values,1);
+  document.getElementById('requestChart').innerHTML=values.map((value,index)=>`<div class="bar" style="height:${Math.max(5,value/max*100)}%" title="${value} طلب"><span>${days[index].slice(5)}</span></div>`).join('');
 }
 
-/* ---------- Orders ---------- */
 function renderOrders(){
-  const orders = getOrders();
-  const main = document.getElementById('adminMain');
-  main.innerHTML = `
-    <div class="admin-top"><h1>🧾 إدارة الطلبات</h1>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-        <select id="orderFilter" style="padding:.55rem 1rem;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:600">
-          <option value="all">كل الحالات</option>
-          ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('')}
-        </select>
-        <button class="btn btn-ghost btn-sm" id="exportBtn">⬇️ تصدير CSV</button>
-      </div>
-    </div>
-    <div class="panel"><table class="tbl"><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>العميل</th><th>الهاتف</th><th>المدينة</th><th>الإجمالي</th><th>الدفع</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-    <tbody id="ordersBody"></tbody></table></div>
-    <div class="panel" id="orderDetail" style="display:none"></div>`;
+  const main=document.getElementById('adminMain');
+  main.innerHTML=`<div class="admin-top"><h1>🧾 طلبات عروض الأسعار</h1><div class="admin-tools">
+    <select id="orderFilter"><option value="all">كل الحالات</option>${Object.entries(STATUS).map(([key,value])=>`<option value="${key}">${value.label}</option>`).join('')}</select>
+    <button class="btn btn-ghost btn-sm" id="exportBtn">⬇️ تصدير CSV</button></div></div>
+    <div class="panel table-scroll"><table class="tbl"><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>العميل / المتجر</th><th>الهاتف</th><th>المدينة</th><th>الأصناف</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+    <div class="panel" id="orderDetail" hidden></div>`;
   function draw(filter='all'){
-    const list = orders.filter(o=>filter==='all'||o.status===filter);
-    document.getElementById('ordersBody').innerHTML = list.map(o=>`<tr>
-      <td><b>${o.id}</b></td><td>${o.date}</td><td>${o.customer}</td><td dir="ltr">${o.phone}</td><td>${o.city}</td>
-      <td><b>${money(o.total)}</b></td><td>${o.pay==='card'?'💳 بطاقة':'💵 نقدي'}</td>
-      <td><span class="status ${STATUS[o.status].cls}">${STATUS[o.status].label}</span></td>
-      <td><button class="mini-btn" data-view="${o.id}">عرض</button> <button class="mini-btn danger" data-del="${o.id}">حذف</button></td>
-    </tr>`).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--muted)">لا توجد طلبات</td></tr>';
+    const orders=getOrders().filter(order=>filter==='all'||order.status===filter);
+    document.getElementById('ordersBody').innerHTML=orders.map(order=>`<tr>
+      <td><b>${escapeHTML(order.id)}</b></td><td>${escapeHTML(order.date||'—')}</td><td>${escapeHTML(order.business||order.customer||'—')}</td>
+      <td dir="ltr">${escapeHTML(order.phone||'—')}</td><td>${escapeHTML(order.city||'—')}</td><td>${(order.items||[]).length}</td>
+      <td><span class="status ${orderStatus(order).cls}">${orderStatus(order).label}</span></td>
+      <td><button class="mini-btn" data-view="${escapeHTML(order.id)}">التفاصيل</button> <button class="mini-btn danger" data-del="${escapeHTML(order.id)}">حذف</button></td>
+    </tr>`).join('')||'<tr><td colspan="8" class="table-empty">لا توجد طلبات بهذه الحالة</td></tr>';
   }
   draw();
-  document.getElementById('orderFilter').addEventListener('change', e=>draw(e.target.value));
-  document.getElementById('ordersBody').addEventListener('click', e=>{
-    const view = e.target.closest('[data-view]'), del = e.target.closest('[data-del]');
+  document.getElementById('orderFilter').addEventListener('change',event=>draw(event.target.value));
+  document.getElementById('ordersBody').addEventListener('click',event=>{
+    const view=event.target.closest('[data-view]'), remove=event.target.closest('[data-del]');
     if(view){
-      const o = getOrders().find(x=>x.id===view.dataset.view);
-      const box = document.getElementById('orderDetail');
-      box.style.display='block';
-      box.innerHTML = `<h3>🧾 تفاصيل الطلب ${o.id}</h3>
-        <p style="color:var(--ink-soft);margin-bottom:1rem">${o.customer} • ${o.phone} • ${o.city}${o.address?' • '+o.address:''}</p>
-        <table class="tbl"><thead><tr><th>المنتج</th><th>المقاس</th><th>الكمية</th><th>السعر</th></tr></thead>
-        <tbody>${o.items.map(i=>`<tr><td>${i.name}</td><td>${i.size}</td><td>${i.qty}</td><td>${money(i.price*i.qty)}</td></tr>`).join('')}</tbody></table>
-        <div style="display:flex;gap:.7rem;align-items:center;margin-top:1.2rem;flex-wrap:wrap">
-          <b>تغيير الحالة:</b>
-          <select id="statusSel" style="padding:.5rem 1rem;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:600">
-            ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v.label}</option>`).join('')}
-          </select>
-          <button class="btn btn-green btn-sm" id="saveStatus">حفظ</button>
-          <span style="margin-inline-start:auto;font-weight:900;font-size:1.2rem;color:var(--green-dark)">الإجمالي: ${money(o.total)}</span>
-        </div>`;
-      document.getElementById('saveStatus').addEventListener('click', ()=>{
-        const all = getOrders(); const t = all.find(x=>x.id===o.id);
-        t.status = document.getElementById('statusSel').value;
-        saveOrders(all); toast('✅ تم تحديث حالة الطلب'); draw(document.getElementById('orderFilter').value);
+      const order=getOrders().find(item=>item.id===view.dataset.view);if(!order)return;
+      const detail=document.getElementById('orderDetail');detail.hidden=false;
+      const phoneDigits=String(order.phone||'').replace(/\D/g,'');
+      detail.innerHTML=`<div class="detail-heading"><div><h3>طلب ${escapeHTML(order.id)}</h3><p>${escapeHTML(order.customer||'')} ${order.business?'· '+escapeHTML(order.business):''}</p></div>
+        ${phoneDigits?`<a class="mini-btn green" href="https://wa.me/${phoneDigits}" target="_blank" rel="noopener">مراسلة على واتساب ↗</a>`:''}</div>
+        <p class="detail-meta">📱 ${escapeHTML(order.phone||'—')} · 📍 ${escapeHTML(order.city||'—')} ${order.address?'· '+escapeHTML(order.address):''}</p>
+        <div class="table-scroll"><table class="tbl"><thead><tr><th>الصنف</th><th>العلامة</th><th>نوع العبوة</th><th>الكمية</th></tr></thead>
+        <tbody>${(order.items||[]).map(item=>`<tr><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.brand||'—')}</td><td>${escapeHTML(item.size||'—')}</td><td>${Number(item.qty)||0}</td></tr>`).join('')}</tbody></table></div>
+        ${order.notes?`<p class="detail-notes"><b>ملاحظات العميل:</b> ${escapeHTML(order.notes)}</p>`:''}
+        <div class="status-update"><b>حالة المتابعة:</b><select id="statusSel">${Object.entries(STATUS).map(([key,value])=>`<option value="${key}" ${order.status===key?'selected':''}>${value.label}</option>`).join('')}</select>
+        <button class="btn btn-green btn-sm" id="saveStatus">حفظ الحالة</button><span class="quote-value">القيمة: تحدد بعد التسعير</span></div>`;
+      document.getElementById('saveStatus').addEventListener('click',()=>{
+        const all=getOrders(),target=all.find(item=>item.id===order.id);if(!target)return;
+        target.status=document.getElementById('statusSel').value;saveOrders(all);toast('تم تحديث حالة الطلب');draw(document.getElementById('orderFilter').value);
       });
-      box.scrollIntoView({behavior:'smooth'});
+      detail.scrollIntoView({behavior:'smooth',block:'start'});
     }
-    if(del){
-      if(confirm('هل أنت متأكد من حذف هذا الطلب؟')){
-        saveOrders(getOrders().filter(x=>x.id!==del.dataset.del));
-        toast('🗑️ تم حذف الطلب'); renderOrders();
-      }
+    if(remove && confirm('هل تريد حذف طلب عرض السعر؟')){
+      saveOrders(getOrders().filter(item=>item.id!==remove.dataset.del));toast('تم حذف الطلب');renderOrders();
     }
   });
-  document.getElementById('exportBtn').addEventListener('click', ()=>{
-    const rows = [['رقم الطلب','التاريخ','العميل','الهاتف','المدينة','الإجمالي','الحالة']];
-    getOrders().forEach(o=>rows.push([o.id,o.date,o.customer,o.phone,o.city,o.total,STATUS[o.status].label]));
-    const csv = rows.map(r=>r.join(',')).join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
-    a.download = 'soriaco-orders.csv'; a.click();
-    toast('⬇️ تم تصدير الطلبات');
+  document.getElementById('exportBtn').addEventListener('click',()=>{
+    const rows=[['رقم الطلب','التاريخ','العميل','المتجر','الهاتف','المدينة','الأصناف','الحالة']];
+    getOrders().forEach(order=>rows.push([order.id,order.date,order.customer,order.business,order.phone,order.city,(order.items||[]).map(item=>`${item.name} x${item.qty} (${item.size})`).join(' | '),orderStatus(order).label]));
+    const csv=rows.map(row=>row.map(value=>`"${String(value??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.download='soriaco-quote-requests.csv';link.click();URL.revokeObjectURL(link.href);
   });
 }
 
-/* ---------- Customers ---------- */
 function renderCustomers(){
-  const orders = getOrders();
-  const map = {};
-  orders.forEach(o=>{
-    if(!map[o.phone]) map[o.phone] = {name:o.customer, phone:o.phone, city:o.city, count:0, spent:0};
-    map[o.phone].count++; map[o.phone].spent += o.total;
+  const grouped={};
+  getOrders().forEach(order=>{
+    const key=order.phone||order.customer||order.id;
+    if(!grouped[key])grouped[key]={name:order.customer||'—',business:order.business||'—',phone:order.phone||'—',city:order.city||'—',count:0};
+    grouped[key].count++;
   });
-  const list = Object.values(map).sort((a,b)=>b.spent-a.spent);
-  document.getElementById('adminMain').innerHTML = `
-    <div class="admin-top"><h1>👥 العملاء</h1><span style="color:var(--muted)">${list.length} عميل</span></div>
-    <div class="panel"><table class="tbl"><thead><tr><th>العميل</th><th>الهاتف</th><th>المدينة</th><th>عدد الطلبات</th><th>إجمالي المشتريات</th></tr></thead>
-    <tbody>${list.map(c=>`<tr><td><b>${c.name}</b></td><td dir="ltr">${c.phone}</td><td>${c.city}</td><td>${c.count}</td><td><b style="color:var(--green-dark)">${money(c.spent)}</b></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا يوجد عملاء بعد</td></tr>'}</tbody></table></div>`;
+  const customers=Object.values(grouped).sort((a,b)=>b.count-a.count);
+  document.getElementById('adminMain').innerHTML=`<div class="admin-top"><h1>👥 العملاء والمتاجر</h1><span style="color:var(--muted)">${customers.length} جهة تواصل</span></div>
+    <div class="panel table-scroll"><table class="tbl"><thead><tr><th>جهة التواصل</th><th>المتجر / الشركة</th><th>الهاتف</th><th>المدينة</th><th>طلبات الأسعار</th></tr></thead>
+    <tbody>${customers.map(customer=>`<tr><td><b>${escapeHTML(customer.name)}</b></td><td>${escapeHTML(customer.business)}</td><td dir="ltr">${escapeHTML(customer.phone)}</td><td>${escapeHTML(customer.city)}</td><td>${customer.count}</td></tr>`).join('')||'<tr><td colspan="5" class="table-empty">سيظهر العملاء هنا بعد ورود طلباتهم</td></tr>'}</tbody></table></div>`;
 }
 
-/* ---------- Products CRUD ---------- */
 function renderProducts(){
-  const products = getProducts();
-  document.getElementById('adminMain').innerHTML = `
-    <div class="admin-top"><h1>📦 إدارة المنتجات</h1><button class="btn btn-primary btn-sm" id="addProductBtn">➕ إضافة منتج</button></div>
-    <div class="panel"><table class="tbl"><thead><tr><th>الصورة</th><th>المنتج</th><th>الفئة</th><th>السعر</th><th>المخزون</th><th>التقييم</th><th>إجراءات</th></tr></thead>
-    <tbody>${products.map(p=>`<tr>
-      <td><img src="${p.img}" style="width:52px;height:52px;object-fit:cover;border-radius:10px"></td>
-      <td><b>${p.name}</b></td><td>${catName(p.cat)}</td><td>${money(p.price)}</td>
-      <td><span style="color:${p.stock<=5?'#E4572E':'var(--green-dark)'};font-weight:700">${p.stock}</span></td>
-      <td>⭐ ${p.rating}</td>
-      <td><button class="mini-btn" data-edit="${p.id}">تعديل</button> <button class="mini-btn danger" data-del="${p.id}">حذف</button></td>
-    </tr>`).join('')}</tbody></table></div>
-    <div class="panel" id="productForm" style="display:none"></div>`;
-  document.getElementById('addProductBtn').addEventListener('click', ()=> openProductForm(null));
-  document.getElementById('adminMain').addEventListener('click', e=>{
-    const edit = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
-    if(edit) openProductForm(+edit.dataset.edit);
-    if(del && confirm('حذف هذا المنتج نهائيًا؟')){
-      saveProducts(getProducts().filter(p=>p.id!==+del.dataset.del));
-      toast('🗑️ تم حذف المنتج'); renderProducts();
-    }
+  const products=getProducts();
+  document.getElementById('adminMain').innerHTML=`<div class="admin-top"><h1>📦 إدارة الكتالوج</h1><button class="btn btn-primary btn-sm" id="addProductBtn">＋ إضافة صنف</button></div>
+    <div class="panel table-scroll"><table class="tbl"><thead><tr><th>الصورة</th><th>الصنف</th><th>العلامة</th><th>الفئة</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead>
+    <tbody>${products.map(product=>`<tr><td><img src="${escapeHTML(product.img)}" alt="" class="admin-product-img"></td><td><b>${escapeHTML(product.name)}</b></td>
+      <td>${escapeHTML(product.brand||'—')}</td><td>${escapeHTML(catName(product.cat))}</td><td>${money(product.price)}</td>
+      <td>${product.stock===null||product.stock===undefined?'يؤكد عند الطلب':Number(product.stock)}</td>
+      <td><button class="mini-btn" data-pedit="${product.id}">تعديل</button> <button class="mini-btn danger" data-pdel="${product.id}">حذف</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="panel" id="productForm" hidden></div>`;
+  document.getElementById('addProductBtn').addEventListener('click',()=>openProductForm(null));
+  const main=document.getElementById('adminMain');
+  if(main.dataset.productsBound) return;main.dataset.productsBound='1';
+  main.addEventListener('click',event=>{
+    const edit=event.target.closest('[data-pedit]'),remove=event.target.closest('[data-pdel]');
+    if(edit)openProductForm(Number(edit.dataset.pedit));
+    if(remove && confirm('حذف هذا الصنف من الكتالوج؟')){saveProducts(getProducts().filter(product=>product.id!==Number(remove.dataset.pdel)));toast('تم حذف الصنف');renderProducts();}
   });
 }
 function openProductForm(id){
-  const p = id ? getProducts().find(x=>x.id===id) : {name:'',cat:'hoodies',price:30,oldPrice:'',stock:20,rating:4.5,reviews:0,colors:['#29B6D8'],sizes:['M','L'],img:'assets/img/hoodie-cyan.jpg',desc:'',badge:''};
-  const box = document.getElementById('productForm');
-  box.style.display='block';
-  box.innerHTML = `<h3>${id?'✏️ تعديل منتج':'➕ منتج جديد'}</h3>
+  const current=id?getProducts().find(product=>product.id===id):null;
+  const product=current||{name:'',brand:'',cat:'chips',origin:'مستورد',price:null,stock:null,badge:'',newArrival:false,sizes:['عبوة فردية','كرتونة'],img:'assets/img/chips-bag.jpg',desc:''};
+  const box=document.getElementById('productForm');box.hidden=false;
+  box.innerHTML=`<h3>${id?'✏️ تعديل صنف':'＋ صنف جديد'}</h3>
     <form id="pf" class="form-grid" style="margin-top:1rem">
-      <div class="field full"><label>اسم المنتج</label><input name="name" required value="${p.name}"></div>
-      <div class="field"><label>الفئة</label><select name="cat">${CATEGORIES.map(c=>`<option value="${c.id}" ${p.cat===c.id?'selected':''}>${c.name}</option>`).join('')}</select></div>
-      <div class="field"><label>السعر ($)</label><input name="price" type="number" min="1" required value="${p.price}"></div>
-      <div class="field"><label>السعر قبل الخصم ($)</label><input name="oldPrice" type="number" min="0" value="${p.oldPrice||''}"></div>
-      <div class="field"><label>المخزون</label><input name="stock" type="number" min="0" required value="${p.stock}"></div>
-      <div class="field"><label>شارة (اختياري)</label><input name="badge" value="${p.badge||''}"></div>
-      <div class="field"><label>رابط الصورة</label><input name="img" value="${p.img}"></div>
-      <div class="field"><label>المقاسات (افصل بفاصلة)</label><input name="sizes" value="${p.sizes.join(', ')}"></div>
-      <div class="field full"><label>الوصف</label><textarea name="desc" rows="3">${p.desc}</textarea></div>
-      <div class="field full" style="display:flex;gap:.7rem">
-        <button type="submit" class="btn btn-green">💾 حفظ المنتج</button>
-        <button type="button" class="btn btn-ghost" id="cancelPf">إلغاء</button>
-      </div>
+      <div class="field"><label>اسم الصنف *</label><input name="name" required value="${escapeHTML(product.name)}"></div>
+      <div class="field"><label>العلامة التجارية</label><input name="brand" value="${escapeHTML(product.brand||'')}"></div>
+      <div class="field"><label>الفئة</label><select name="cat">${CATEGORIES.map(category=>`<option value="${escapeHTML(category.id)}" ${product.cat===category.id?'selected':''}>${escapeHTML(category.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>المنشأ / التشكيلة</label><input name="origin" value="${escapeHTML(product.origin||'')}"></div>
+      <div class="field"><label>السعر بالليرة السورية (اختياري)</label><input name="price" type="number" min="0" step="1" value="${product.price??''}" placeholder="اتركه فارغًا للسعر عند الطلب"></div>
+      <div class="field"><label>المخزون (اختياري)</label><input name="stock" type="number" min="0" step="1" value="${product.stock??''}" placeholder="اتركه فارغًا للتأكيد عند الطلب"></div>
+      <div class="field"><label>شارة قصيرة (اختياري)</label><input name="badge" value="${escapeHTML(product.badge||'')}"></div>
+      <div class="field"><label>رابط الصورة</label><input name="img" value="${escapeHTML(product.img||'')}"></div>
+      <div class="field full"><label>أنواع العبوة — افصل بينها بفاصلة</label><input name="sizes" value="${escapeHTML((product.sizes||[]).join(', '))}"></div>
+      <div class="field full"><label>وصف الصنف</label><textarea name="desc" rows="3">${escapeHTML(product.desc||'')}</textarea></div>
+      <div class="field full check-field"><label><input name="newArrival" type="checkbox" ${product.newArrival?'checked':''}> صنف وصل حديثًا</label></div>
+      <div class="field full form-actions"><button type="submit" class="btn btn-green">حفظ الصنف</button><button type="button" class="btn btn-ghost" id="cancelPf">إلغاء</button></div>
     </form>`;
-  document.getElementById('cancelPf').addEventListener('click', ()=> box.style.display='none');
-  document.getElementById('pf').addEventListener('submit', e=>{
-    e.preventDefault();
-    const f = e.target;
-    const list = getProducts();
-    const data = {
-      name:f.name.value.trim(), cat:f.cat.value, price:+f.price.value,
-      oldPrice: f.oldPrice.value ? +f.oldPrice.value : null,
-      stock:+f.stock.value, badge:f.badge.value.trim()||null,
-      img:f.img.value.trim(), sizes:f.sizes.value.split(',').map(s=>s.trim()).filter(Boolean),
-      desc:f.desc.value.trim()
+  document.getElementById('cancelPf').addEventListener('click',()=>box.hidden=true);
+  document.getElementById('pf').addEventListener('submit',event=>{
+    event.preventDefault();const form=event.currentTarget, list=getProducts();
+    const data={
+      name:form.name.value.trim(),brand:form.brand.value.trim()||'تشكيلة سورياكو',cat:form.cat.value,origin:form.origin.value.trim()||'حسب التوفر',
+      price:form.price.value===''?null:Number(form.price.value),stock:form.stock.value===''?null:Number(form.stock.value),
+      badge:form.badge.value.trim()||null,newArrival:form.newArrival.checked,img:form.img.value.trim()||'assets/img/chips-bag.jpg',
+      sizes:form.sizes.value.split(',').map(value=>value.trim()).filter(Boolean),desc:form.desc.value.trim(),rating:0,reviews:0
     };
-    if(id){ Object.assign(list.find(x=>x.id===id), data); }
-    else { list.push({ id: Date.now(), rating:4.5, reviews:0, colors:['#29B6D8','#1E8E4E'], ...data }); }
-    saveProducts(list);
-    toast('✅ تم حفظ المنتج بنجاح');
-    renderProducts();
+    if(id){Object.assign(list.find(item=>item.id===id),data);}
+    else list.push({id:Date.now(),...data});
+    saveProducts(list);toast('تم حفظ بيانات الصنف');renderProducts();
   });
-  box.scrollIntoView({behavior:'smooth'});
+  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-/* ---------- Messages ---------- */
 function renderMessages(){
-  const msgs = getMessages().slice().reverse();
-  document.getElementById('adminMain').innerHTML = `
-    <div class="admin-top"><h1>✉️ رسائل العملاء</h1><span style="color:var(--muted)">${msgs.length} رسالة</span></div>
-    ${msgs.map(m=>`<div class="panel" style="margin-bottom:1rem">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
-        <b>${m.name} <span style="color:var(--muted);font-weight:500;font-size:.85rem">(${m.email})</span></b>
-        <span style="color:var(--muted);font-size:.85rem">${m.date}</span>
-      </div>
-      <div style="color:var(--cyan-dark);font-weight:700;margin:.3rem 0">${m.subject}</div>
-      <p style="color:var(--ink-soft)">${m.body}</p>
-      <div style="margin-top:.8rem;display:flex;gap:.6rem">
-        <a class="mini-btn green" href="mailto:${m.email}">↩️ رد بالبريد</a>
-        <button class="mini-btn danger" data-delmsg="${m.id}">حذف</button>
-      </div>
-    </div>`).join('') || '<div class="panel" style="text-align:center;color:var(--muted)">لا توجد رسائل</div>'}
-  `;
-  const am2 = document.getElementById('adminMain');
-  if(am2._mb) return; am2._mb = true;
-  am2.addEventListener('click', e=>{
-    const del = e.target.closest('[data-delmsg]');
-    if(del){ saveMessages(getMessages().filter(m=>m.id!==+del.dataset.delmsg)); toast('🗑️ تم حذف الرسالة'); renderMessages(); }
+  const messages=getMessages().slice().reverse(), main=document.getElementById('adminMain');
+  main.innerHTML=`<div class="admin-top"><h1>✉️ رسائل العملاء</h1><span style="color:var(--muted)">${messages.length} رسالة</span></div>
+    ${messages.map(message=>`<article class="panel message-card"><div class="message-head"><b>${escapeHTML(message.name||'—')}</b><time>${escapeHTML(message.date||'')}</time></div>
+      <p class="message-meta">${message.phone?`📱 ${escapeHTML(message.phone)}`:''} ${message.email?`· ${escapeHTML(message.email)}`:''}</p>
+      <b class="message-subject">${escapeHTML(message.subject||'استفسار')}</b><p>${escapeHTML(message.body||'')}</p>
+      <div class="form-actions">${message.phone?`<a class="mini-btn green" href="https://wa.me/${String(message.phone).replace(/\D/g,'')}" target="_blank" rel="noopener">رد عبر واتساب ↗</a>`:''}<button class="mini-btn danger" data-delmsg="${message.id}">حذف</button></div>
+    </article>`).join('')||'<div class="panel table-empty">لا توجد رسائل حتى الآن</div>'}`;
+  if(main.dataset.messagesBound)return;main.dataset.messagesBound='1';
+  main.addEventListener('click',event=>{
+    const remove=event.target.closest('[data-delmsg]');if(remove){saveMessages(getMessages().filter(message=>message.id!==Number(remove.dataset.delmsg)));toast('تم حذف الرسالة');renderMessages();}
   });
 }
 
-/* ---------- Settings ---------- */
 function renderSettings(){
-  document.getElementById('adminMain').innerHTML = `
-    <div class="admin-top"><h1>⚙️ الإعدادات</h1></div>
-    <div class="panel" style="max-width:520px"><h3>🔑 تغيير كلمة المرور</h3>
-      <form id="passForm" class="form-grid" style="margin-top:1rem">
-        <div class="field full"><label>كلمة المرور الحالية</label><input type="password" name="cur" required></div>
-        <div class="field full"><label>كلمة المرور الجديدة</label><input type="password" name="new" required minlength="6"></div>
-        <div class="field full"><button class="btn btn-primary btn-block">حفظ كلمة المرور</button></div>
-      </form>
-      <p id="passMsg" style="margin-top:.8rem;font-weight:700"></p>
-    </div>
-    <div class="panel" style="max-width:520px"><h3>🗄️ البيانات</h3>
-      <p style="color:var(--muted);margin-bottom:1rem">إعادة تعيين جميع البيانات (المنتجات والطلبات والرسائل) إلى الوضع الافتراضي.</p>
-      <button class="btn btn-ghost" id="resetData">↺ إعادة تعيين البيانات</button>
-    </div>`;
-  document.getElementById('passForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const creds = getCreds();
-    const msg = document.getElementById('passMsg');
-    if(hash(e.target.cur.value) !== creds.pass){ msg.textContent='❌ كلمة المرور الحالية غير صحيحة'; msg.style.color='#C73E1D'; return; }
-    creds.pass = hash(e.target.new.value); store.set('creds', creds);
-    msg.textContent='✅ تم تغيير كلمة المرور بنجاح'; msg.style.color='var(--green-dark)';
-    e.target.reset();
+  document.getElementById('adminMain').innerHTML=`<div class="admin-top"><h1>⚙️ الإعدادات</h1></div>
+    <div class="panel settings-panel"><h3>🔑 تغيير كلمة المرور</h3><form id="passForm" class="form-grid">
+      <div class="field full"><label>كلمة المرور الحالية</label><input type="password" name="current" required autocomplete="current-password"></div>
+      <div class="field full"><label>كلمة المرور الجديدة</label><input type="password" name="next" required minlength="8" autocomplete="new-password"></div>
+      <div class="field full"><button class="btn btn-primary">حفظ كلمة المرور</button></div></form><p id="passMsg"></p></div>
+    <div class="panel settings-panel"><h3>🗄️ بيانات المتجر</h3><p>إعادة المنتجات والطلبات والرسائل إلى بيانات البداية. لا يمكن التراجع عن ذلك.</p><button class="btn btn-ghost" id="resetData">إعادة تعيين بيانات المتجر</button>
+      <p class="settings-note">ملاحظة: هذه نسخة واجهة أولية؛ البيانات مخزنة محليًا في المتصفح وليست قاعدة بيانات مشتركة.</p></div>`;
+  document.getElementById('passForm').addEventListener('submit',event=>{
+    event.preventDefault();const form=event.currentTarget,credentials=getCreds(),message=document.getElementById('passMsg');
+    if(hash(form.current.value)!==credentials.pass){message.textContent='كلمة المرور الحالية غير صحيحة';message.className='error-text';return;}
+    credentials.pass=hash(form.next.value);store.set('creds',credentials);message.textContent='تم تغيير كلمة المرور بنجاح';message.className='success-text';form.reset();
   });
-  document.getElementById('resetData').addEventListener('click', ()=>{
-    if(confirm('سيتم حذف كل التعديلات! هل أنت متأكد؟')){
-      ['products','orders','messages','cart','newsletter'].forEach(k=>localStorage.removeItem('soriaco_'+k));
-      toast('↺ تمت إعادة تعيين البيانات'); setTimeout(()=>location.reload(), 800);
-    }
+  document.getElementById('resetData').addEventListener('click',()=>{
+    if(!confirm('هل تريد حذف تعديلات المنتجات والطلبات والرسائل؟'))return;
+    ['products','orders','messages','cart','newsletter'].forEach(key=>localStorage.removeItem('soriaco_'+key));
+    toast('تمت إعادة بيانات المتجر');setTimeout(()=>location.reload(),500);
   });
 }
 
-/* ---------- Admin router ---------- */
 function initAdmin(){
-  if(!requireAuth()) return;
-  adminShell('dash');
-  const render = { dash:renderDashboard, orders:renderOrders, customers:renderCustomers, products:renderProducts, messages:renderMessages, settings:renderSettings };
-  function route(){
-    const h = location.hash.replace('#','');
-    const name = render[h] ? h : 'dash';
-    render[name]();
-    document.querySelectorAll('.admin-side nav a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='admin.html#'+name || (name==='dash'&&a.getAttribute('href')==='admin.html')));
+  if(!requireAuth())return;adminShell();
+  const routes={dash:renderDashboard,orders:renderOrders,customers:renderCustomers,products:renderProducts,messages:renderMessages,settings:renderSettings};
+  function route(){const key=location.hash.slice(1),name=routes[key]?key:'dash';routes[name]();
+    document.querySelectorAll('.admin-side nav a').forEach(link=>link.classList.toggle('active',link.getAttribute('href')===`admin.html#${name}`||(name==='dash'&&link.getAttribute('href')==='admin.html')));
   }
-  window.addEventListener('hashchange', route);
-  route();
+  window.addEventListener('hashchange',route);route();
 }

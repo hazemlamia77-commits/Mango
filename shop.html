@@ -1,85 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المتجر | SORIACO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتالوج الشيبس والحلويات | سورياكو</title>
+<meta name="description" content="تصفح منتجات سورياكو من الشيبس والشوكولاتة والبسكويت والنودلز. اطلب أسعار الجملة والتوفر في حمص وسوريا.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/food-store.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 92 27v46L50 96 8 73V27z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36H40a9 9 0 0 0 0 18h18a9 9 0 0 1 0 18H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
 </head>
 <body>
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <h1>🛍️ المتجر</h1>
-        <p>تصفح جميع منتجات SORIACO واستخدم الفلاتر للوصول لما يناسبك</p>
-        <div class="crumbs"><a href="index.html">الرئيسية</a> ← المتجر</div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container shop-layout">
-        <!-- Filters -->
-        <aside class="filters">
-          <h3>🔎 الفلاتر <button id="resetFilters">إعادة تعيين</button></h3>
-          <div class="f-group">
-            <h4>الفئة</h4>
-            <div id="fCats"></div>
-          </div>
-          <div class="f-group">
-            <h4>السعر</h4>
-            <div class="range-wrap">
-              <input type="range" id="fPrice" min="10" max="100" value="100">
-              <span class="range-val" id="fPriceVal">حتى $100</span>
-            </div>
-          </div>
-          <div class="f-group">
-            <h4>المقاس</h4>
-            <div class="size-chips" id="fSizes"></div>
-          </div>
-          <div class="f-group">
-            <h4>اللون</h4>
-            <div class="color-dots" id="fColors"></div>
-          </div>
-          <div class="f-group">
-            <label><input type="checkbox" id="fSale"> العروض والخصومات فقط 🔥</label>
-          </div>
-        </aside>
-
-        <!-- Products -->
-        <div>
-          <div class="shop-toolbar">
-            <span class="results" id="resultsCount"></span>
-            <div style="display:flex;gap:.7rem;flex-wrap:wrap">
-              <div class="search-box"><span>🔍</span><input type="search" id="fSearch" placeholder="ابحث عن منتج..."></div>
-              <select id="fSort">
-                <option value="featured">الأكثر تميزًا</option>
-                <option value="price-asc">السعر: من الأقل</option>
-                <option value="price-desc">السعر: من الأعلى</option>
-                <option value="rating">الأعلى تقييمًا</option>
-                <option value="name">الاسم أ-ي</option>
-              </select>
-            </div>
-          </div>
-          <div class="products-grid" id="productsGrid"></div>
-          <div class="empty-state" id="emptyState" style="display:none">
-            <div class="big">🔍</div>
-            <h2>لا توجد نتائج مطابقة</h2>
-            <p style="margin:.6rem 0 1.2rem">جرّب تعديل الفلاتر أو كلمة البحث</p>
-            <button class="btn btn-primary" onclick="document.getElementById('resetFilters').click()">إعادة تعيين الفلاتر</button>
-          </div>
+<main>
+  <section class="page-hero catalog-hero"><div class="container"><span class="eyebrow">كتالوج سورياكو</span><h1>اختَر قرمشتك 🍿</h1><p>شيبس، شوكولاتة، بسكويت ومنتجات مستوردة — جملة ومفرق.</p><div class="crumbs"><a href="index.html">الرئيسية</a> ← المنتجات</div></div></section>
+  <section class="section shop-section"><div class="container shop-layout">
+    <aside class="filters">
+      <div class="filters-head"><div><span class="tag">اعثر على صنفك</span><h3>فلترة الكتالوج</h3></div><button id="resetFilters">مسح الكل</button></div>
+      <div class="f-group"><h4>الفئة</h4><div id="fCats"></div></div>
+      <div class="f-group"><h4>العلامة التجارية</h4><div id="fBrands" class="filter-checks"></div></div>
+      <div class="f-group"><h4>نوع العبوة</h4><div id="fSizes" class="size-chips"></div></div>
+      <div class="f-group price-filter"><h4>حد السعر</h4><div class="range-wrap"><input type="range" id="fPrice" min="0" max="100" value="100"><span class="range-val" id="fPriceVal"></span></div></div>
+      <div class="f-group"><label class="sale-filter"><input type="checkbox" id="fSale"> الوصولات الحديثة فقط ✨</label></div>
+      <div class="filter-tip">سعر الجملة والتوفر يختلفان بحسب الصنف والكمية. أرسل قائمة طلبك للتأكيد.</div>
+    </aside>
+    <div class="catalog-results">
+      <div class="shop-toolbar"><div><span class="results" id="resultsCount"></span><small>الأسعار والتوفر عند الاستفسار</small></div>
+        <div class="catalog-controls"><div class="search-box"><span>⌕</span><input type="search" id="fSearch" placeholder="ابحث عن صنف أو علامة..."></div>
+          <select id="fSort" aria-label="ترتيب المنتجات"><option value="featured">ترتيب الكتالوج</option><option value="name">الاسم: أ إلى ي</option><option value="brand">العلامة التجارية</option><option value="price-asc">السعر: الأقل أولًا</option><option value="price-desc">السعر: الأعلى أولًا</option></select>
         </div>
       </div>
-    </section>
-  </main>
-
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script>
-    renderChrome('shop');
-    initShop();
-  </script>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="big">🔎</div><h2>ما لقينا صنف بهالمواصفات</h2><p>جرّب تغيير الفلاتر أو البحث.</p><button class="btn btn-primary" id="emptyReset">مسح الفلاتر</button></div>
+      <p class="catalog-disclaimer">الصور المعروضة للتوضيح فقط وقد تختلف عن العبوات والنكهات الفعلية. قائمة المنتجات والأسعار تؤكد مباشرةً من سورياكو.</p>
+    </div>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script><script src="assets/js/app.js"></script><script>renderChrome('shop');initShop();document.getElementById('emptyReset').addEventListener('click',()=>document.getElementById('resetFilters').click());</script>
 </body>
 </html>

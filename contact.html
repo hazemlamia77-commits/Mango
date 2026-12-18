@@ -1,50 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تواصل معنا | SORIACO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل مع سورياكو | حمص</title>
+<meta name="description" content="تواصل مع سورياكو للاستفسار عن الشيبس والمنتجات الغذائية المستوردة وأسعار الجملة والمفرق.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/food-store.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 92 27v46L50 96 8 73V27z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36H40a9 9 0 0 0 0 18h18a9 9 0 0 1 0 18H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
 </head>
 <body>
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <h1>📞 تواصل معنا</h1>
-        <p>يسعدنا سماعك — ردّنا خلال 24 ساعة</p>
-        <div class="crumbs"><a href="index.html">الرئيسية</a> ← تواصل معنا</div>
+<main>
+  <section class="page-hero catalog-hero"><div class="container"><span class="eyebrow">فريق سورياكو جاهز للمساعدة</span><h1>تواصل معنا</h1><p>للسؤال عن صنف، سعر جملة، أو التوفر الحالي.</p><div class="crumbs"><a href="index.html">الرئيسية</a> ← تواصل معنا</div></div></section>
+  <section class="section"><div class="container contact-grid">
+    <div class="contact-info contact-card">
+      <div class="contact-intro"><span class="tag">معلومات التواصل</span><h2>أهلًا وسهلًا 👋</h2><p>تواصل مباشرةً أو اكتب لنا وسنفتح محادثة واتساب لإرسال التفاصيل.</p></div>
+      <a class="ci-row" href="https://maps.google.com/?q=مسجد+خالد+بن+الوليد+حمص+طريق+حماة" target="_blank" rel="noopener"><div class="ic">📍</div><div><b>موقعنا</b><p>حمص — طريق حماة، إشارة مسجد خالد بن الوليد</p><small>افتح الخريطة ↗</small></div></a>
+      <a class="ci-row" href="tel:+963989104110"><div class="ic">📱</div><div><b>اتصل بنا</b><p dir="ltr">+963 989 104 110</p></div></a>
+      <a class="ci-row" href="https://wa.me/963989104110" target="_blank" rel="noopener"><div class="ic">💬</div><div><b>واتساب</b><p>اسأل عن سعر الجملة والتوفر</p></div></a>
+      <a class="ci-row" href="https://www.instagram.com/soriaco__homs" target="_blank" rel="noopener"><div class="ic">◎</div><div><b>إنستغرام</b><p>@soriaco__homs</p></div></a>
+    </div>
+    <form class="form-card contact-form" id="contactForm"><span class="tag">أرسل استفسارك</span><h2>شو حابب تعرف؟</h2>
+      <div class="form-grid">
+        <div class="field"><label>الاسم *</label><input name="name" required placeholder="اسمك"></div>
+        <div class="field"><label>رقم الهاتف *</label><input name="phone" required type="tel" placeholder="09xx xxx xxx" dir="ltr"></div>
+        <div class="field full"><label>البريد الإلكتروني (اختياري)</label><input name="email" type="email" placeholder="name@example.com"></div>
+        <div class="field full"><label>الموضوع</label><select name="subject"><option>استفسار عن منتج</option><option>أسعار الجملة</option><option>طلب مفرق</option><option>تعاون تجاري</option><option>أخرى</option></select></div>
+        <div class="field full"><label>رسالتك *</label><textarea name="message" rows="5" required placeholder="اكتب الصنف أو الكمية التي تبحث عنها..."></textarea></div>
       </div>
-    </section>
-    <section class="section">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <div class="ci-row"><div class="ic">📍</div><div><b>العنوان</b><p style="color:var(--muted)">حمص، سوريا — وسط المدينة</p></div></div>
-          <div class="ci-row"><div class="ic">📱</div><div><b>الهاتف / واتساب</b><p style="color:var(--muted)" dir="ltr">+963 933 000 000</p></div></div>
-          <div class="ci-row"><div class="ic">📧</div><div><b>البريد الإلكتروني</b><p style="color:var(--muted)">info@soriaco.store</p></div></div>
-          <div class="ci-row"><div class="ic">📸</div><div><b>انستغرام</b><p style="color:var(--muted)"><a href="https://www.instagram.com/soriaco__homs" target="_blank" rel="noopener">@soriaco__homs</a></p></div></div>
-          <div class="ci-row"><div class="ic">🕐</div><div><b>أوقات العمل</b><p style="color:var(--muted)">السبت – الخميس: 9 صباحًا – 6 مساءً</p></div></div>
-        </div>
-        <form class="form-card" id="contactForm">
-          <h3 style="margin-bottom:1.2rem">✉️ أرسل رسالة</h3>
-          <div class="form-grid">
-            <div class="field"><label>الاسم *</label><input name="name" required placeholder="اسمك الكريم"></div>
-            <div class="field"><label>البريد الإلكتروني *</label><input name="email" type="email" required placeholder="example@mail.com"></div>
-            <div class="field full"><label>الموضوع *</label><input name="subject" required placeholder="موضوع الرسالة"></div>
-            <div class="field full"><label>الرسالة *</label><textarea name="message" rows="5" required placeholder="اكتب رسالتك هنا..."></textarea></div>
-          </div>
-          <button class="btn btn-primary btn-block" type="submit" style="margin-top:1.2rem">إرسال الرسالة ✈️</button>
-        </form>
-      </div>
-    </section>
-  </main>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script>
-    renderChrome('contact');
-    initContact();
-  </script>
+      <button class="btn btn-primary btn-block" type="submit">إرسال عبر واتساب ↗</button>
+      <small class="form-footnote">سيتم فتح واتساب مع نص جاهز لتأكيد الإرسال.</small>
+    </form>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script><script src="assets/js/app.js"></script><script>renderChrome('contact');initContact();initReveal();</script>
 </body>
 </html>

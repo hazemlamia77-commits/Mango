@@ -1,43 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سلة التسوق | SORIACO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L92 27 V73 L50 96 L8 73 V27 Z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة طلب السعر | سورياكو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/food-store.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 92 27v46L50 96 8 73V27z' fill='none' stroke='%2329B6D8' stroke-width='10'/><path d='M66 36H40a9 9 0 0 0 0 18h18a9 9 0 0 1 0 18H34' fill='none' stroke='%231E8E4E' stroke-width='10' stroke-linecap='round'/></svg>">
 </head>
 <body>
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <h1>🛒 سلة التسوق</h1>
-        <p>راجع منتجاتك وأكمل عملية الشراء</p>
-        <div class="crumbs"><a href="index.html">الرئيسية</a> ← <a href="shop.html">المتجر</a> ← السلة</div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container cart-layout">
-        <div id="cartItems"></div>
-        <aside class="summary" id="cartSummary">
-          <h3>🧾 ملخص الطلب</h3>
-          <div class="row"><span>المجموع الفرعي</span><span id="sumSub">$0</span></div>
-          <div class="row"><span>الشحن</span><span id="sumShip">$5</span></div>
-          <div class="row total"><span>الإجمالي</span><span id="sumTotal">$0</span></div>
-          <p style="font-size:.85rem;color:var(--muted);margin:.6rem 0 1.2rem">🚚 شحن مجاني للطلبات فوق $75</p>
-          <a class="btn btn-green btn-block" href="checkout.html">إتمام الشراء ←</a>
-          <a class="btn btn-ghost btn-block" href="shop.html" style="margin-top:.6rem">متابعة التسوق</a>
-        </aside>
-      </div>
-    </section>
-  </main>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script>
-    renderChrome('shop');
-    initCart();
-  </script>
+<main>
+  <section class="page-hero catalog-hero"><div class="container"><span class="eyebrow">خطوة قبل عرض السعر</span><h1>قائمة طلبك 🛒</h1><p>اجمع الأصناف والعبوات التي تهمك وأرسلها لفريق سورياكو.</p><div class="crumbs"><a href="index.html">الرئيسية</a> ← <a href="shop.html">المنتجات</a> ← قائمة الطلب</div></div></section>
+  <section class="section"><div class="container cart-layout">
+    <div id="cartItems"></div>
+    <aside class="summary quote-summary" id="cartSummary"><span class="tag">ملخص القائمة</span><h3>طلب عرض سعر</h3>
+      <div class="row"><span>قيمة الأصناف</span><b id="sumSub">تحدد عند الطلب</b></div>
+      <div class="row"><span>التوصيل</span><b id="sumShip">يؤكد حسب المدينة</b></div>
+      <div class="row total"><span>عدد الأصناف والوحدات</span><b id="sumTotal">—</b></div>
+      <p class="summary-note">لا يوجد دفع إلكتروني هنا. نؤكد الأسعار والتوفر والتوصيل معك قبل اعتماد أي طلب.</p>
+      <a class="btn btn-green btn-block" href="checkout.html">أرسل قائمة الأصناف ←</a>
+      <a class="btn btn-ghost btn-block" href="shop.html">أضف أصنافًا أخرى</a>
+    </aside>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script><script src="assets/js/app.js"></script><script>renderChrome('shop');initCart();</script>
 </body>
 </html>

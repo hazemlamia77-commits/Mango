@@ -1,33 +1,40 @@
-/* ============ SORIACO — Storefront Logic ============ */
-
-/* ---------- Logo SVG (recreated from brand mark) ---------- */
+/* ============ SORIACO — snack shop storefront ============ */
 function logoSVG(cls){
-  return `<svg class="${cls||'mark'} logo-draw" viewBox="0 0 100 100" fill="none" aria-label="SORIACO">
+  return `<svg class="${cls||'mark'} logo-draw" viewBox="0 0 100 100" fill="none" role="img" aria-label="شعار سورياكو">
     <path class="hex" d="M50 4 L92 27 V73 L50 96 L8 73 V27 Z" stroke="#29B6D8" stroke-width="9" stroke-linejoin="round"/>
     <path class="s-shape" d="M66 36 H40 a9 9 0 0 0 0 18 H58 a9 9 0 0 1 0 18 H34" stroke="#1E8E4E" stroke-width="9" stroke-linecap="round"/>
     <circle class="fill-in" cx="50" cy="50" r="4" fill="#29B6D8"/>
   </svg>`;
 }
 
-/* ---------- Header / Footer ---------- */
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g, char=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[char]));
+}
+function whatsappURL(message){ return `https://wa.me/${BRAND.phone}?text=${encodeURIComponent(message)}`; }
+function openWhatsApp(message){ window.open(whatsappURL(message), '_blank', 'noopener,noreferrer'); }
+
+/* ---------- Shared header / footer ---------- */
 function renderChrome(active){
-  const cartCount = getCart().reduce((s,i)=>s+i.qty,0);
+  const cartCount=getCart().reduce((sum,item)=>sum+item.qty,0);
   document.body.insertAdjacentHTML('afterbegin', `
-    <div class="topbar">🚚 شحن مجاني للطلبات فوق $75 &nbsp;•&nbsp; خصم 15% على أول طلب بكود <b>SORIACO15</b></div>
+    <div class="topbar"><span>🍿 تشكيلة شيبس وحلويات مستوردة</span><i>•</i><b>جملة ومفرق من حمص</b></div>
     <header class="site">
       <div class="container nav">
-        <a class="logo" href="index.html">${logoSVG()}<span><b>SORI</b><span>ACO</span></span></a>
-        <button class="burger" id="burger" aria-label="القائمة">☰</button>
+        <a class="logo" href="index.html" aria-label="سورياكو - الرئيسية">
+${logoSVG()}<span class="logo-word"><span><b>SORI</b><strong>ACO</strong></span><small>سورياكو · حمص</small></span>
+        </a>
+        <button class="burger" id="burger" aria-label="فتح القائمة">☰</button>
         <ul class="nav-links" id="navLinks">
           <li><a href="index.html" class="${active==='home'?'active':''}">الرئيسية</a></li>
-          <li><a href="shop.html" class="${active==='shop'?'active':''}">المتجر</a></li>
-          <li><a href="about.html" class="${active==='about'?'active':''}">من نحن</a></li>
+          <li><a href="shop.html" class="${active==='shop'?'active':''}">المنتجات</a></li>
+          <li><a href="about.html" class="${active==='about'?'active':''}">عن سورياكو</a></li>
           <li><a href="contact.html" class="${active==='contact'?'active':''}">تواصل معنا</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="icon-btn" href="shop.html" title="بحث">🔍</a>
-          <a class="icon-btn" href="cart.html" title="السلة">🛒<span class="count" id="cartCount">${cartCount}</span></a>
-          <a class="icon-btn" href="admin-login.html" title="دخول الإدارة">👤</a>
+          <a class="icon-btn" href="shop.html" title="تصفح المنتجات" aria-label="تصفح المنتجات">⌕</a>
+          <a class="icon-btn cart-link" href="cart.html" title="قائمة الطلب" aria-label="قائمة الطلب">🛒<span class="count" id="cartCount">${cartCount}</span></a>
+          <a class="icon-btn admin-link" href="admin-login.html" title="دخول الإدارة" aria-label="دخول الإدارة">♙</a>
+          <a class="nav-whatsapp" href="https://wa.me/${BRAND.phone}" target="_blank" rel="noopener">واتساب <span>↗</span></a>
         </div>
       </div>
     </header>`);
@@ -35,384 +42,351 @@ function renderChrome(active){
     <footer class="site">
       <div class="container">
         <div class="footer-grid">
-          <div>
-            <a class="logo" href="index.html" style="color:#fff">${logoSVG()}<span><b style="color:#29B6D8">SORI</b><span style="color:#2FBF71">ACO</span></span></a>
-            <p style="opacity:.75;margin-top:.8rem;font-size:.92rem">علامة سورية من مدينة حمص، نصمم ملابس عصرية بجودة عالية وألوان مستوحاة من هويتنا.</p>
-            <div class="socials">
-              <a href="https://www.instagram.com/soriaco__homs" target="_blank" rel="noopener" title="انستغرام">📸</a>
-              <a href="#" title="فيسبوك">f</a>
-              <a href="#" title="واتساب">💬</a>
-              <a href="#" title="تيليغرام">✈️</a>
-            </div>
+          <div class="footer-brand">
+            <a class="logo" href="index.html" style="color:#fff">${logoSVG()}<span class="logo-word"><span><b>SORI</b><strong>ACO</strong></span><small>سورياكو · حمص</small></span></a>
+            <p>منتجات غذائية مستوردة، شيبس وحلويات للتجار والعائلات — من قلب حمص.</p>
+            <div class="socials"><a href="${BRAND.instagram}" target="_blank" rel="noopener" aria-label="انستغرام سورياكو">◎</a><a href="https://wa.me/${BRAND.phone}" target="_blank" rel="noopener" aria-label="واتساب سورياكو">◉</a></div>
           </div>
-          <div><h4>روابط سريعة</h4><ul>
-            <li><a href="index.html">الرئيسية</a></li>
-            <li><a href="shop.html">المتجر</a></li>
-            <li><a href="about.html">من نحن</a></li>
-            <li><a href="contact.html">تواصل معنا</a></li>
+          <div><h4>تصفح</h4><ul>
+            <li><a href="shop.html">كل المنتجات</a></li>
+            ${CATEGORIES.map(c=>`<li><a href="shop.html?cat=${encodeURIComponent(c.id)}">${escapeHTML(c.name)}</a></li>`).join('')}
           </ul></div>
-          <div><h4>الفئات</h4><ul>
-            ${CATEGORIES.map(c=>`<li><a href="shop.html?cat=${c.id}">${c.name}</a></li>`).join('')}
+          <div><h4>خدمات سورياكو</h4><ul>
+            <li><a href="shop.html">شيبس ومقرمشات</a></li><li><a href="shop.html?cat=chocolate">شوكولاتة وحلويات</a></li>
+            <li><a href="checkout.html">طلب عرض سعر</a></li><li><a href="about.html">عن الشركة</a></li>
           </ul></div>
-          <div><h4>تواصل معنا</h4><ul>
-            <li>📍 حمص، سوريا</li>
-            <li>📧 info@soriaco.store</li>
-            <li>📱 +963 933 000 000</li>
-            <li>🕐 السبت – الخميس: 9ص – 6م</li>
+          <div><h4>زورونا أو تواصلوا</h4><ul>
+            <li>📍 ${escapeHTML(BRAND.address)}</li>
+            <li>📱 <a href="tel:+${BRAND.phone}">${escapeHTML(BRAND.phoneDisplay)}</a></li>
+            <li>📸 <a href="${BRAND.instagram}" target="_blank" rel="noopener">${escapeHTML(BRAND.instagramHandle)}</a></li>
+            <li>🏷️ بيع بالجملة والمفرق</li>
           </ul></div>
         </div>
-        <div class="footer-bottom">© 2026 SORIACO — جميع الحقوق محفوظة</div>
+        <div class="footer-bottom"><span>© 2026 سورياكو — جميع الحقوق محفوظة</span><span>أسعار وتوفر المنتجات تؤكد عند الطلب</span></div>
       </div>
     </footer>`);
-  const burger = document.getElementById('burger');
-  const links = document.getElementById('navLinks');
-  if(burger) burger.addEventListener('click', ()=> links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>links.classList.remove('open')));
+  const burger=document.getElementById('burger'), links=document.getElementById('navLinks');
+  if(burger) burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>links.classList.remove('open')));
 }
 
 /* ---------- Toast ---------- */
-function toast(msg){
-  let t = document.querySelector('.toast');
-  if(!t){ t = document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
-  t.innerHTML = `<span class="dot"></span>${msg}`;
-  t.classList.add('show');
-  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2600);
+function toast(message){
+  let el=document.querySelector('.toast');
+  if(!el){ el=document.createElement('div'); el.className='toast'; document.body.appendChild(el); }
+  el.innerHTML=`<span class="dot"></span>${escapeHTML(message)}`;
+  el.classList.add('show'); clearTimeout(el._timer); el._timer=setTimeout(()=>el.classList.remove('show'),2800);
 }
 
-/* ---------- Cart ---------- */
-function getCart(){ return store.get('cart', []); }
-function saveCart(c){ store.set('cart', c); updateCartBadge(); }
+/* ---------- Quote list / cart ---------- */
+function getCart(){ return store.get('cart',[]); }
+function saveCart(cart){ store.set('cart',cart); updateCartBadge(); }
 function updateCartBadge(){
-  const n = getCart().reduce((s,i)=>s+i.qty,0);
-  const el = document.getElementById('cartCount');
-  if(el) el.textContent = n;
+  const count=getCart().reduce((sum,item)=>sum+(Number(item.qty)||0),0);
+  const badge=document.getElementById('cartCount'); if(badge) badge.textContent=count;
 }
-function addToCart(pid, size, qty){
-  const p = getProducts().find(x=>x.id===pid);
-  if(!p) return;
-  if(p.stock <= 0){ toast('⚠️ المنتج غير متوفر حاليًا'); return; }
-  const cart = getCart();
-  const found = cart.find(i=>i.pid===pid && i.size===size);
-  if(found) found.qty += qty; else cart.push({pid, size, qty});
+function addToCart(productId, packageType, quantity){
+  const product=getProducts().find(item=>item.id===productId);
+  if(!product) return;
+  if(product.stock!==null && product.stock!==undefined && Number(product.stock)<=0){ toast('هذا الصنف غير متوفر حاليًا'); return; }
+  const qty=Math.max(1,Number(quantity)||1);
+  const cart=getCart();
+  const existing=cart.find(item=>item.pid===productId && item.size===packageType);
+  if(existing) existing.qty+=qty;
+  else cart.push({pid:productId,size:packageType||'كرتونة',qty});
   saveCart(cart);
-  toast(`✅ تمت إضافة «${p.name}» إلى السلة`);
+  toast(`أُضيف ${product.name} إلى قائمة طلب السعر`);
 }
 function cartTotal(){
-  const cart = getCart();
-  const products = getProducts();
-  return cart.reduce((s,i)=>{ const p = products.find(x=>x.id===i.pid); return s + (p ? p.price*i.qty : 0); }, 0);
+  const cart=getCart(), products=getProducts();
+  if(cart.some(item=>{ const p=products.find(x=>x.id===item.pid); return !p || p.price===null || p.price===undefined; })) return null;
+  return cart.reduce((sum,item)=>{ const p=products.find(x=>x.id===item.pid); return sum+(Number(p?.price)||0)*item.qty; },0);
 }
+function cartUnits(){ return getCart().reduce((sum,item)=>sum+(Number(item.qty)||0),0); }
 
-/* ---------- Product card ---------- */
-function productCard(p){
-  const out = p.stock <= 0;
-  return `<article class="p-card tilt ${out?'out-stock':''}" data-id="${p.id}">
-    <a class="thumb" href="product.html?id=${p.id}">
-      <img src="${p.img}" alt="${p.name}" loading="lazy">
-      ${p.badge?`<span class="p-badge ${p.oldPrice?'sale':''}">${p.badge}</span>`:''}
+/* ---------- Product cards ---------- */
+function productCard(product){
+  const unavailable=product.stock!==null && product.stock!==undefined && Number(product.stock)<=0;
+  const badge=product.badge?`<span class="p-badge ${product.newArrival?'arrival':''}">${escapeHTML(product.badge)}</span>`:'';
+  const pack=(product.sizes||[]).slice(0,2).map(escapeHTML).join(' · ');
+  return `<article class="p-card tilt ${unavailable?'out-stock':''}" data-id="${product.id}">
+    <a class="thumb" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="تفاصيل ${escapeHTML(product.name)}">
+      <img src="${escapeHTML(product.img)}" alt="صورة توضيحية: ${escapeHTML(product.name)}" loading="lazy">${badge}
+      <span class="image-disclaimer">صورة توضيحية</span>
     </a>
     <div class="body">
-      <span class="cat">${catName(p.cat)}</span>
-      <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
-      <div class="stars">${starsHTML(p.rating)} <span style="color:var(--muted);letter-spacing:0">(${p.reviews})</span></div>
-      <div class="p-foot">
-        <span class="price">${money(p.price)}${p.oldPrice?`<s>${money(p.oldPrice)}</s>`:''}</span>
-        <button class="add-btn" data-add="${p.id}" title="أضف إلى السلة">${out?'✕':'+'}</button>
+      <div class="product-kicker"><span class="cat">${escapeHTML(catName(product.cat))}</span><span class="brand-tag">${escapeHTML(product.brand||'سورياكو')}</span></div>
+      <h3><a href="product.html?id=${encodeURIComponent(product.id)}">${escapeHTML(product.name)}</a></h3>
+      <div class="product-origin">${escapeHTML(product.origin||'حسب التوفر')} <span>•</span> ${pack||'عبوات متعددة'}</div>
+      <div class="p-foot"><div class="price-wrap"><span class="price">${money(product.price)}</span><small>اسأل عن سعر الجملة</small></div>
+        <button class="add-btn" data-add="${product.id}" title="أضف لقائمة الطلب" aria-label="أضف لقائمة الطلب">＋</button>
       </div>
     </div>
   </article>`;
 }
 function bindAddButtons(scope){
-  (scope||document).querySelectorAll('[data-add]').forEach(btn=>{
-    btn.addEventListener('click', e=>{
-      e.preventDefault();
-      const p = getProducts().find(x=>x.id==btn.dataset.add);
-      addToCart(p.id, p.sizes[Math.min(1,p.sizes.length-1)], 1);
+  (scope||document).querySelectorAll('[data-add]').forEach(button=>{
+    if(button.dataset.bound) return;
+    button.dataset.bound='1';
+    button.addEventListener('click',event=>{
+      event.preventDefault();
+      const product=getProducts().find(item=>item.id===Number(button.dataset.add));
+      if(product) addToCart(product.id,(product.sizes||[])[0]||'كرتونة',1);
     });
   });
 }
 
-/* ---------- 3D tilt effect ---------- */
+/* ---------- 3D tilt ---------- */
 function initTilt(scope){
   (scope||document).querySelectorAll('.tilt').forEach(card=>{
-    card.addEventListener('mousemove', e=>{
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left)/r.width - .5;
-      const y = (e.clientY - r.top)/r.height - .5;
-      card.style.transform = `rotateY(${x*-10}deg) rotateX(${y*10}deg) translateY(-6px)`;
+    if(card.dataset.tiltBound) return; card.dataset.tiltBound='1';
+    card.addEventListener('mousemove',event=>{
+      const rect=card.getBoundingClientRect(), x=(event.clientX-rect.left)/rect.width-.5, y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.transform=`rotateY(${x*-7}deg) rotateX(${y*7}deg) translateY(-5px)`;
     });
-    card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+    card.addEventListener('mouseleave',()=>card.style.transform='');
   });
 }
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Reveal ---------- */
 function initReveal(){
-  const io = new IntersectionObserver(entries=>{
-    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); } });
-  }, {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible')); return; }
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 }
 
-/* ---------- Newsletter ---------- */
+/* ---------- Optional newsletter ---------- */
 function initNewsletter(){
-  const f = document.getElementById('newsletterForm');
-  if(!f) return;
-  f.addEventListener('submit', e=>{
-    e.preventDefault();
-    const email = f.email.value.trim();
-    if(!email) return;
-    const list = store.get('newsletter', []);
-    list.push({email, date:new Date().toISOString().slice(0,10)});
-    store.set('newsletter', list);
-    f.reset();
-    toast('🎉 تم الاشتراك بنجاح! كود خصمك: SORIACO15');
+  const form=document.getElementById('newsletterForm'); if(!form) return;
+  form.addEventListener('submit',event=>{
+    event.preventDefault(); const email=form.email.value.trim(); if(!email) return;
+    const subscribers=store.get('newsletter',[]); subscribers.push({email,date:new Date().toISOString().slice(0,10)});
+    store.set('newsletter',subscribers); form.reset(); toast('شكرًا لاهتمامك بسورياكو');
   });
 }
 
 /* ---------- Contact form ---------- */
 function initContact(){
-  const f = document.getElementById('contactForm');
-  if(!f) return;
-  f.addEventListener('submit', e=>{
-    e.preventDefault();
-    const msgs = getMessages();
-    msgs.push({ id: Date.now(), name:f.name.value.trim(), email:f.email.value.trim(), subject:f.subject.value.trim(), body:f.message.value.trim(), date:new Date().toISOString().slice(0,10) });
-    saveMessages(msgs);
-    f.reset();
-    toast('✉️ تم إرسال رسالتك بنجاح، سنرد عليك قريبًا');
+  const form=document.getElementById('contactForm'); if(!form) return;
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    const message={
+      id:Date.now(), name:String(data.get('name')||'').trim(), phone:String(data.get('phone')||'').trim(),
+      email:String(data.get('email')||'').trim(), subject:String(data.get('subject')||'استفسار').trim(),
+      body:String(data.get('message')||'').trim(), date:new Date().toISOString().slice(0,10)
+    };
+    const messages=getMessages(); messages.push(message); saveMessages(messages); form.reset();
+    toast('فتحنا واتساب لإرسال رسالتك إلى سورياكو');
+    openWhatsApp(`رسالة من نموذج موقع سورياكو\nالاسم: ${message.name}\nالهاتف: ${message.phone}\nالموضوع: ${message.subject}\nالرسالة: ${message.body}`);
   });
 }
 
-/* ---------- Shop page ---------- */
+/* ---------- Shop filters ---------- */
 function initShop(){
-  const grid = document.getElementById('productsGrid');
-  if(!grid) return;
-  const params = new URLSearchParams(location.search);
-  const state = {
-    q: params.get('q')||'', cat: params.get('cat')||'all',
-    sizes: new Set(), colors: new Set(), maxPrice: 100, sort: 'featured', onlySale: false
-  };
-  const searchInput = document.getElementById('fSearch');
-  const sortSel = document.getElementById('fSort');
-  const range = document.getElementById('fPrice');
-  const rangeVal = document.getElementById('fPriceVal');
-  const resultsEl = document.getElementById('resultsCount');
-  const emptyEl = document.getElementById('emptyState');
+  const grid=document.getElementById('productsGrid'); if(!grid) return;
+  const params=new URLSearchParams(location.search), products=getProducts();
+  const priceValues=products.map(p=>p.price).filter(value=>value!==null && value!==undefined && value!=='' && Number.isFinite(Number(value))).map(Number);
+  const priceRange=document.getElementById('fPrice'), priceLabel=document.getElementById('fPriceVal');
+  const priceGroup=priceRange?.closest('.f-group');
+  const priceMax=priceValues.length?Math.max(1,Math.ceil(Math.max(...priceValues)/10)*10):0;
+  if(priceGroup && !priceValues.length) priceGroup.hidden=true;
+  if(priceRange && priceMax){ priceRange.min='0'; priceRange.max=String(priceMax); priceRange.value=String(priceMax); }
+  if(priceLabel && priceMax) priceLabel.textContent=`حتى ${money(priceMax)}`;
+  const state={q:params.get('q')||'',cat:params.get('cat')||'all',brands:new Set(),packages:new Set(),maxPrice:priceMax,sort:'featured',newOnly:false};
+  const searchInput=document.getElementById('fSearch'), sortSelect=document.getElementById('fSort');
+  const results=document.getElementById('resultsCount'), empty=document.getElementById('emptyState');
+  const catBox=document.getElementById('fCats'), brandBox=document.getElementById('fBrands'), packageBox=document.getElementById('fSizes');
 
-  function apply(){
-    let list = getProducts().filter(p=>{
-      if(state.cat!=='all' && p.cat!==state.cat) return false;
-      if(state.q && !p.name.includes(state.q) && !catName(p.cat).includes(state.q)) return false;
-      if(state.sizes.size && ![...state.sizes].some(s=>p.sizes.includes(s))) return false;
-      if(state.colors.size && !p.colors.some(c=>state.colors.has(c))) return false;
-      if(p.price > state.maxPrice) return false;
-      if(state.onlySale && !p.oldPrice) return false;
+  function applyFilters(){
+    let list=getProducts().filter(product=>{
+      if(state.cat!=='all' && product.cat!==state.cat) return false;
+      const searchable=[product.name,product.brand,product.origin,product.desc,catName(product.cat)].join(' ').toLocaleLowerCase();
+      if(state.q && !searchable.includes(state.q.toLocaleLowerCase())) return false;
+      if(state.brands.size && !state.brands.has(product.brand||'تشكيلة سورياكو')) return false;
+      if(state.packages.size && !(product.sizes||[]).some(option=>state.packages.has(option))) return false;
+      if(priceMax && product.price!==null && product.price!==undefined && Number(product.price)>state.maxPrice) return false;
+      if(state.newOnly && !product.newArrival) return false;
       return true;
     });
-    if(state.sort==='price-asc') list.sort((a,b)=>a.price-b.price);
-    if(state.sort==='price-desc') list.sort((a,b)=>b.price-a.price);
-    if(state.sort==='rating') list.sort((a,b)=>b.rating-a.rating);
     if(state.sort==='name') list.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
-    grid.innerHTML = list.map(productCard).join('');
-    resultsEl.textContent = `عرض ${list.length} منتج`;
-    emptyEl.style.display = list.length ? 'none' : 'block';
+    if(state.sort==='brand') list.sort((a,b)=>(a.brand||'').localeCompare(b.brand||'','ar'));
+    if(state.sort==='price-asc') list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+    if(state.sort==='price-desc') list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));
+    grid.innerHTML=list.map(productCard).join('');
+    results.textContent=`${list.length} منتج في الكتالوج`;
+    empty.hidden=list.length>0;
     bindAddButtons(grid); initTilt(grid);
   }
 
-  // build filter controls
-  const catBox = document.getElementById('fCats');
-  catBox.innerHTML = `<label><input type="radio" name="cat" value="all" ${state.cat==='all'?'checked':''}> كل الفئات</label>` +
-    CATEGORIES.map(c=>`<label><input type="radio" name="cat" value="${c.id}" ${state.cat===c.id?'checked':''}> ${c.name}</label>`).join('');
-  catBox.querySelectorAll('input').forEach(r=>r.addEventListener('change', ()=>{ state.cat=r.value; apply(); }));
+  catBox.innerHTML=`<label><input type="radio" name="cat" value="all" ${state.cat==='all'?'checked':''}> كل الفئات</label>`+
+    CATEGORIES.map(category=>`<label><input type="radio" name="cat" value="${escapeHTML(category.id)}" ${state.cat===category.id?'checked':''}> ${escapeHTML(category.name)}</label>`).join('');
+  catBox.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{state.cat=input.value;applyFilters();}));
 
-  const sizeBox = document.getElementById('fSizes');
-  const allSizes = [...new Set(getProducts().flatMap(p=>p.sizes))];
-  sizeBox.innerHTML = allSizes.map(s=>`<label><input type="checkbox" value="${s}"> ${s}</label>`).join('');
-  sizeBox.querySelectorAll('input').forEach(c=>c.addEventListener('change', ()=>{ c.checked?state.sizes.add(c.value):state.sizes.delete(c.value); apply(); }));
+  const brands=[...new Set(products.map(p=>p.brand||'تشكيلة سورياكو'))].sort((a,b)=>a.localeCompare(b,'ar'));
+  brandBox.innerHTML=brands.map(brand=>`<label><input type="checkbox" value="${escapeHTML(brand)}"> ${escapeHTML(brand)}</label>`).join('');
+  brandBox.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
+    input.checked?state.brands.add(input.value):state.brands.delete(input.value); applyFilters();
+  }));
 
-  const colorBox = document.getElementById('fColors');
-  const allColors = [...new Set(getProducts().flatMap(p=>p.colors))];
-  colorBox.innerHTML = allColors.map(c=>`<label style="background:${c}" title="${c}"><input type="checkbox" value="${c}"></label>`).join('');
-  colorBox.querySelectorAll('input').forEach(c=>c.addEventListener('change', ()=>{ c.checked?state.colors.add(c.value):state.colors.delete(c.value); apply(); }));
+  const packages=[...new Set(products.flatMap(p=>p.sizes||[]))].sort((a,b)=>a.localeCompare(b,'ar'));
+  packageBox.innerHTML=packages.map(option=>`<label><input type="checkbox" value="${escapeHTML(option)}"> ${escapeHTML(option)}</label>`).join('');
+  packageBox.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{
+    input.checked?state.packages.add(input.value):state.packages.delete(input.value); applyFilters();
+  }));
 
-  searchInput.value = state.q;
-  searchInput.addEventListener('input', ()=>{ state.q = searchInput.value.trim(); apply(); });
-  sortSel.addEventListener('change', ()=>{ state.sort = sortSel.value; apply(); });
-  range.addEventListener('input', ()=>{ state.maxPrice = +range.value; rangeVal.textContent = 'حتى $'+range.value; apply(); });
-  document.getElementById('fSale').addEventListener('change', e=>{ state.onlySale = e.target.checked; apply(); });
-  document.getElementById('resetFilters').addEventListener('click', ()=>{
-    state.q=''; state.cat='all'; state.sizes.clear(); state.colors.clear(); state.maxPrice=100; state.sort='featured'; state.onlySale=false;
-    searchInput.value=''; sortSel.value='featured'; range.value=100; rangeVal.textContent='حتى $100';
-    document.getElementById('fSale').checked=false;
-    catBox.querySelectorAll('input').forEach(r=>r.checked = r.value==='all');
-    sizeBox.querySelectorAll('input').forEach(c=>c.checked=false);
-    colorBox.querySelectorAll('input').forEach(c=>c.checked=false);
-    apply();
+  if(searchInput){ searchInput.value=state.q; searchInput.addEventListener('input',()=>{state.q=searchInput.value.trim();applyFilters();}); }
+  if(sortSelect) sortSelect.addEventListener('change',()=>{state.sort=sortSelect.value;applyFilters();});
+  if(priceRange) priceRange.addEventListener('input',()=>{state.maxPrice=Number(priceRange.value);priceLabel.textContent=`حتى ${money(state.maxPrice)}`;applyFilters();});
+  const newToggle=document.getElementById('fSale');
+  if(newToggle) newToggle.addEventListener('change',()=>{state.newOnly=newToggle.checked;applyFilters();});
+  document.getElementById('resetFilters').addEventListener('click',()=>{
+    state.q='';state.cat='all';state.brands.clear();state.packages.clear();state.maxPrice=priceMax;state.sort='featured';state.newOnly=false;
+    if(searchInput) searchInput.value=''; if(sortSelect) sortSelect.value='featured';
+    if(priceRange && priceMax) priceRange.value=String(priceMax);
+    if(priceLabel && priceMax) priceLabel.textContent=`حتى ${money(priceMax)}`;
+    if(newToggle) newToggle.checked=false;
+    catBox.querySelectorAll('input').forEach(input=>input.checked=input.value==='all');
+    brandBox.querySelectorAll('input').forEach(input=>input.checked=false);
+    packageBox.querySelectorAll('input').forEach(input=>input.checked=false);
+    applyFilters();
   });
-  apply();
+  applyFilters();
 }
 
-/* ---------- Product page ---------- */
+/* ---------- Product detail ---------- */
 function initProduct(){
-  const params = new URLSearchParams(location.search);
-  const id = +params.get('id');
-  const p = getProducts().find(x=>x.id===id);
-  const wrap = document.getElementById('productWrap');
-  if(!p){ wrap.innerHTML = `<div class="empty-state"><div class="big">😕</div><h2>المنتج غير موجود</h2><p style="margin:1rem 0">ربما تم حذفه أو لم يعد متوفرًا</p><a class="btn btn-primary" href="shop.html">تصفح المتجر</a></div>`; return; }
-  let selSize = p.sizes[Math.min(1,p.sizes.length-1)], qty = 1;
-  const related = getProducts().filter(x=>x.cat===p.cat && x.id!==p.id).slice(0,4);
-  wrap.innerHTML = `
+  const params=new URLSearchParams(location.search), product=getProducts().find(item=>item.id===Number(params.get('id')));
+  const wrap=document.getElementById('productWrap'); if(!wrap) return;
+  if(!product){wrap.innerHTML=`<div class="empty-state"><div class="big">🍿</div><h2>لم نعثر على هذا المنتج</h2><p>قد يكون الصنف غير موجود في التشكيلة الحالية.</p><a class="btn btn-primary" href="shop.html">العودة إلى المنتجات</a></div>`;return;}
+  const packages=product.sizes||['كرتونة']; let selectedPackage=packages[0], quantity=1;
+  const related=getProducts().filter(item=>item.cat===product.cat && item.id!==product.id).slice(0,4);
+  wrap.innerHTML=`
     <div class="product-layout">
       <div class="gallery">
-        <div class="main-img"><img id="mainImg" src="${p.img}" alt="${p.name}"></div>
-        <div class="thumbs">
-          <button class="active" data-img="${p.img}"><img src="${p.img}"></button>
-          <button data-img="${p.img}"><img src="${p.img}" style="filter:hue-rotate(20deg)"></button>
-          <button data-img="${p.img}"><img src="${p.img}" style="filter:saturate(1.3)"></button>
-        </div>
+        <div class="main-img"><img id="mainImg" src="${escapeHTML(product.img)}" alt="صورة توضيحية: ${escapeHTML(product.name)}"></div>
+        <div class="image-note">الصورة لأغراض العرض وقد تختلف العبوة أو النكهة حسب الشحنة.</div>
       </div>
       <div class="p-info">
-        <span class="cat" style="color:var(--muted);font-weight:700">${catName(p.cat)}</span>
-        <h1>${p.name}</h1>
-        <div class="rate-row"><span class="stars">${starsHTML(p.rating)}</span> ${p.rating} • ${p.reviews} تقييم</div>
-        <div class="price-big">${money(p.price)}${p.oldPrice?`<s>${money(p.oldPrice)}</s>`:''}</div>
-        <p class="desc">${p.desc}</p>
-        <div class="opt-label">المقاس:</div>
-        <div class="size-row" id="sizeRow">${p.sizes.map(s=>`<button data-size="${s}" class="${s===selSize?'sel':''}">${s}</button>`).join('')}</div>
-        <div class="opt-label">الألوان المتوفرة:</div>
-        <div class="color-dots">${p.colors.map(c=>`<span style="width:30px;height:30px;border-radius:50%;background:${c};border:2px solid var(--line);display:inline-block"></span>`).join('')}</div>
-        <div class="qty-row">
-          <div class="qty"><button id="qMinus">−</button><span id="qVal">1</span><button id="qPlus">+</button></div>
-          <span class="stock-note ${p.stock<=5?'low':'ok'}">${p.stock>5?`✅ متوفر (${p.stock} قطعة)`:`🔥 تبقى ${p.stock} فقط!`}</span>
+        <div class="product-kicker"><span class="cat">${escapeHTML(catName(product.cat))}</span><span class="brand-tag">${escapeHTML(product.brand||'تشكيلة سورياكو')}</span></div>
+        <h1>${escapeHTML(product.name)}</h1>
+        <p class="origin-line">المنشأ / التشكيلة: <b>${escapeHTML(product.origin||'حسب الدفعة')}</b></p>
+        <div class="price-big">${money(product.price)}</div>
+        <p class="price-explain">السعر والتوفر يحددان بعد معرفة الكمية ونوع الطلب.</p>
+        <p class="desc">${escapeHTML(product.desc)}</p>
+        <div class="opt-label">اختر نوع العبوة:</div>
+        <div class="size-row" id="sizeRow">${packages.map((option,index)=>`<button type="button" data-size="${escapeHTML(option)}" class="${index===0?'sel':''}">${escapeHTML(option)}</button>`).join('')}</div>
+        <div class="qty-row"><span class="quantity-label">الكمية المطلوبة</span>
+          <div class="qty"><button type="button" id="qMinus" aria-label="إنقاص الكمية">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="زيادة الكمية">+</button></div>
+          <span class="stock-note">التوفر يؤكد عند التواصل</span>
         </div>
-        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-          <button class="btn btn-primary" id="buyNow" style="flex:1;min-width:180px">🛒 أضف إلى السلة</button>
-          <button class="btn btn-green" id="buyDirect" style="flex:1;min-width:180px">⚡ اشترِ الآن</button>
+        <div class="product-actions">
+          <button class="btn btn-primary" id="addQuote" style="flex:1">＋ أضف لقائمة الطلب</button>
+          <button class="btn btn-outline" id="askWhatsApp" style="flex:1">استفسر على واتساب ↗</button>
         </div>
         <div class="p-meta">
-          <div>🚚 <b>الشحن:</b> 2–5 أيام عمل، مجاني فوق $75</div>
-          <div>↩️ <b>الاسترجاع:</b> خلال 14 يومًا من الاستلام</div>
-          <div>💵 <b>الدفع:</b> نقدًا عند الاستلام أو بالبطاقة</div>
-          <div>🏷️ <b>SKU:</b> SR-${String(p.id).padStart(3,'0')}</div>
+          <div>📦 <b>جملة ومفرق:</b> أخبرنا بنوع العبوة والكمية المطلوبة.</div>
+          <div>📍 <b>الموقع:</b> ${escapeHTML(BRAND.address)}</div>
+          <div>📱 <b>الهاتف:</b> <a href="tel:+${BRAND.phone}">${escapeHTML(BRAND.phoneDisplay)}</a></div>
         </div>
       </div>
     </div>
-    ${related.length?`<div class="section"><div class="section-head"><span class="tag">قد يعجبك أيضًا</span><h2>منتجات مشابهة</h2></div><div class="products-grid">${related.map(productCard).join('')}</div></div>`:''}`;
-  document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click', ()=>{
-    document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    document.getElementById('mainImg').src = b.dataset.img;
-  }));
-  document.getElementById('sizeRow').addEventListener('click', e=>{
-    const b = e.target.closest('button'); if(!b) return;
-    document.querySelectorAll('#sizeRow button').forEach(x=>x.classList.remove('sel'));
-    b.classList.add('sel'); selSize = b.dataset.size;
+    ${related.length?`<section class="related-section"><div class="section-head"><span class="tag">من الفئة نفسها</span><h2>قد يهمك أيضًا</h2></div><div class="products-grid">${related.map(productCard).join('')}</div></section>`:''}`;
+  document.getElementById('sizeRow').addEventListener('click',event=>{
+    const button=event.target.closest('[data-size]'); if(!button) return;
+    document.querySelectorAll('#sizeRow button').forEach(item=>item.classList.remove('sel'));
+    button.classList.add('sel'); selectedPackage=button.dataset.size;
   });
-  document.getElementById('qMinus').addEventListener('click', ()=>{ qty = Math.max(1, qty-1); document.getElementById('qVal').textContent = qty; });
-  document.getElementById('qPlus').addEventListener('click', ()=>{ qty = Math.min(p.stock, qty+1); document.getElementById('qVal').textContent = qty; });
-  document.getElementById('buyNow').addEventListener('click', ()=> addToCart(p.id, selSize, qty));
-  document.getElementById('buyDirect').addEventListener('click', ()=>{ addToCart(p.id, selSize, qty); location.href = 'checkout.html'; });
-  bindAddButtons(wrap); initTilt(wrap);
+  document.getElementById('qMinus').addEventListener('click',()=>{quantity=Math.max(1,quantity-1);document.getElementById('qVal').textContent=quantity;});
+  document.getElementById('qPlus').addEventListener('click',()=>{
+    const hasStock=product.stock!==null && product.stock!==undefined && product.stock!=='' && Number.isFinite(Number(product.stock));
+    const limit=hasStock?Number(product.stock):9999;
+    quantity=Math.min(limit,quantity+1);document.getElementById('qVal').textContent=quantity;
+  });
+  document.getElementById('addQuote').addEventListener('click',()=>addToCart(product.id,selectedPackage,quantity));
+  document.getElementById('askWhatsApp').addEventListener('click',()=>openWhatsApp(`مرحبًا سورياكو، أستفسر عن:\n${product.name}\nالعبوة: ${selectedPackage}\nالكمية: ${quantity}\nهل المنتج متوفر وما سعره؟`));
+  bindAddButtons(wrap);initTilt(wrap);
 }
 
-/* ---------- Cart page ---------- */
+/* ---------- Quote cart ---------- */
 function initCart(){
-  const list = document.getElementById('cartItems');
-  if(!list) return;
-  const cart = getCart();
-  const products = getProducts();
+  const list=document.getElementById('cartItems'); if(!list) return;
+  const cart=getCart(), products=getProducts();
   if(!cart.length){
-    list.innerHTML = `<div class="empty-state"><div class="big">🛒</div><h2>سلتك فارغة</h2><p style="margin:1rem 0">لم تضف أي منتجات بعد</p><a class="btn btn-primary" href="shop.html">ابدأ التسوق</a></div>`;
-    document.getElementById('cartSummary').style.display='none';
-    return;
+    list.innerHTML=`<div class="empty-state"><div class="big">🛒</div><h2>قائمة الطلب فارغة</h2><p>أضف الأصناف التي تريد الاستفسار عن سعرها وتوفرها.</p><a class="btn btn-primary" href="shop.html">تصفح المنتجات</a></div>`;
+    const summary=document.getElementById('cartSummary');if(summary) summary.hidden=true;return;
   }
-  list.innerHTML = cart.map(i=>{
-    const p = products.find(x=>x.id===i.pid); if(!p) return '';
+  list.innerHTML=cart.map(item=>{
+    const product=products.find(p=>p.id===item.pid); if(!product) return '';
     return `<div class="cart-item">
-      <img src="${p.img}" alt="${p.name}">
-      <div class="ci-info">
-        <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
-        <div class="ci-meta">المقاس: ${i.size} • ${catName(p.cat)}</div>
-        <div class="qty" style="margin-top:.5rem"><button data-dec="${i.pid}|${i.size}">−</button><span>${i.qty}</span><button data-inc="${i.pid}|${i.size}">+</button></div>
+      <img src="${escapeHTML(product.img)}" alt="${escapeHTML(product.name)}">
+      <div class="ci-info"><h3><a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a></h3>
+        <div class="ci-meta">${escapeHTML(product.brand||'سورياكو')} · العبوة: ${escapeHTML(item.size)}</div>
+        <div class="qty" style="margin-top:.5rem"><button data-dec="${product.id}|${escapeHTML(item.size)}" aria-label="تقليل">−</button><span>${item.qty}</span><button data-inc="${product.id}|${escapeHTML(item.size)}" aria-label="زيادة">+</button></div>
       </div>
-      <div style="text-align:left">
-        <div class="ci-price">${money(p.price*i.qty)}</div>
-        <button class="remove-btn" data-rem="${i.pid}|${i.size}">حذف 🗑️</button>
-      </div>
+      <div class="cart-item-price"><b>${money(product.price)}</b><button class="remove-btn" data-rem="${product.id}|${escapeHTML(item.size)}">إزالة ×</button></div>
     </div>`;
   }).join('');
-  const sub = cartTotal();
-  const ship = sub >= 75 ? 0 : 5;
-  document.getElementById('sumSub').textContent = money(sub);
-  document.getElementById('sumShip').textContent = ship===0 ? 'مجاني 🎉' : money(ship);
-  document.getElementById('sumTotal').textContent = money(sub+ship);
-  if(list._bound) return;
-  list._bound = true;
-  list.addEventListener('click', e=>{
-    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rem = e.target.closest('[data-rem]');
-    const c = getCart();
-    if(inc){ const [pid,size]=inc.dataset.inc.split('|'); const it=c.find(x=>x.pid==pid&&x.size===size); if(it) it.qty++; saveCart(c); initCart(); }
-    if(dec){ const [pid,size]=dec.dataset.dec.split('|'); const it=c.find(x=>x.pid==pid&&x.size===size); if(it){ it.qty--; if(it.qty<1) c.splice(c.indexOf(it),1); } saveCart(c); initCart(); }
-    if(rem){ const [pid,size]=rem.dataset.rem.split('|'); const idx=c.findIndex(x=>x.pid==pid&&x.size===size); if(idx>-1) c.splice(idx,1); saveCart(c); initCart(); toast('تم حذف المنتج من السلة'); }
+  document.getElementById('sumSub').textContent='يحدد بعد تأكيد الكمية';
+  document.getElementById('sumShip').textContent='يؤكد حسب المدينة';
+  document.getElementById('sumTotal').textContent=`${cart.length} أصناف · ${cartUnits()} وحدة`;
+  if(list.dataset.bound) return; list.dataset.bound='1';
+  list.addEventListener('click',event=>{
+    const inc=event.target.closest('[data-inc]'),dec=event.target.closest('[data-dec]'),remove=event.target.closest('[data-rem]');
+    const current=getCart();
+    if(inc){const [pid,...rest]=inc.dataset.inc.split('|'),pkg=rest.join('|'),entry=current.find(item=>item.pid===Number(pid)&&item.size===pkg);if(entry)entry.qty++;saveCart(current);initCart();}
+    if(dec){const [pid,...rest]=dec.dataset.dec.split('|'),pkg=rest.join('|'),entry=current.find(item=>item.pid===Number(pid)&&item.size===pkg);if(entry){entry.qty--;if(entry.qty<1)current.splice(current.indexOf(entry),1);}saveCart(current);initCart();}
+    if(remove){const [pid,...rest]=remove.dataset.rem.split('|'),pkg=rest.join('|'),index=current.findIndex(item=>item.pid===Number(pid)&&item.size===pkg);if(index>-1)current.splice(index,1);saveCart(current);toast('تمت إزالة الصنف من قائمة الطلب');initCart();}
   });
 }
 
-/* ---------- Checkout ---------- */
+/* ---------- Quote request checkout ---------- */
 function initCheckout(){
-  const form = document.getElementById('checkoutForm');
-  if(!form) return;
-  const cart = getCart();
-  const products = getProducts();
-  if(!cart.length){ location.href = 'shop.html'; return; }
-  const sub = cartTotal();
-  const ship = sub >= 75 ? 0 : 5;
-  document.getElementById('coItems').innerHTML = cart.map(i=>{
-    const p = products.find(x=>x.id===i.pid);
-    return p ? `<div class="row"><span>${p.name} (${i.size}) × ${i.qty}</span><span>${money(p.price*i.qty)}</span></div>` : '';
-  }).join('') + `<div class="row"><span>الشحن</span><span>${ship===0?'مجاني':money(ship)}</span></div>
-    <div class="row total"><span>الإجمالي</span><span>${money(sub+ship)}</span></div>`;
-  form.addEventListener('submit', e=>{
-    e.preventDefault();
-    const orders = getOrders();
-    const order = {
-      id: 'SR-' + (1000 + orders.length + 1),
-      date: new Date().toISOString().slice(0,10),
-      customer: form.name.value.trim(),
-      phone: form.phone.value.trim(),
-      city: form.city.value.trim(),
-      address: form.address.value.trim(),
-      items: cart.map(i=>{ const p = products.find(x=>x.id===i.pid); return {pid:i.pid, name:p?p.name:'', size:i.size, qty:i.qty, price:p?p.price:0}; }),
-      total: sub + ship,
-      status: 'new',
-      pay: form.querySelector('input[name=pay]:checked').value
+  const form=document.getElementById('checkoutForm'); if(!form) return;
+  const cart=getCart(), products=getProducts();
+  if(!cart.length){location.href='shop.html';return;}
+  const summary=document.getElementById('coItems');
+  summary.innerHTML=cart.map(item=>{
+    const product=products.find(p=>p.id===item.pid);
+    return product?`<div class="quote-line"><span>${escapeHTML(product.name)}<small>${escapeHTML(item.size)} × ${item.qty}</small></span><b>${money(product.price)}</b></div>`:'';
+  }).join('')+`<div class="quote-total"><span>الإجمالي</span><b>يحدد بعد تأكيد عرض السعر</b></div>`;
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const fields=new FormData(form), orders=getOrders();
+    const order={
+      id:`SRQ-${Date.now().toString().slice(-6)}`, date:new Date().toISOString().slice(0,10),
+      customer:String(fields.get('name')||'').trim(), business:String(fields.get('business')||'').trim(),
+      phone:String(fields.get('phone')||'').trim(), city:String(fields.get('city')||'').trim(),
+      address:String(fields.get('address')||'').trim(), notes:String(fields.get('notes')||'').trim(),
+      items:cart.map(item=>{const p=products.find(product=>product.id===item.pid);return{pid:item.pid,name:p?.name||'منتج',brand:p?.brand||'',size:item.size,qty:item.qty,price:null};}),
+      total:null,status:'new',type:'quote'
     };
-    orders.unshift(order);
-    saveOrders(orders);
-    saveCart([]);
-    document.getElementById('checkoutWrap').innerHTML = `
-      <div class="success-box">
-        <div class="check">✓</div>
-        <h2>تم استلام طلبك بنجاح! 🎉</h2>
-        <p style="color:var(--muted);margin:.8rem 0 1.6rem">رقم الطلب: <b style="color:var(--cyan-dark)">${order.id}</b><br>سنتصل بك قريبًا لتأكيد الطلب، شكرًا لثقتك بـ SORIACO</p>
-        <a class="btn btn-primary" href="shop.html">متابعة التسوق</a>
-      </div>`;
-    window.scrollTo({top:0, behavior:'smooth'});
+    orders.unshift(order);saveOrders(orders);saveCart([]);
+    const itemText=order.items.map(item=>`• ${item.name} (${item.size}) — كمية: ${item.qty}`).join('\n');
+    const message=`طلب عرض سعر من موقع سورياكو\nرقم الطلب: ${order.id}\nالاسم: ${order.customer}\nالمحل/الشركة: ${order.business||'غير محدد'}\nالهاتف: ${order.phone}\nالمدينة: ${order.city}\nالعنوان: ${order.address||'غير محدد'}\nالأصناف:\n${itemText}\nملاحظات: ${order.notes||'لا يوجد'}`;
+    const url=whatsappURL(message);
+    document.getElementById('checkoutWrap').innerHTML=`<div class="success-box quote-success">
+      <div class="check">✓</div><h2>تم تجهيز طلب عرض السعر</h2>
+      <p>رقم الطلب <b>${escapeHTML(order.id)}</b>. لإرسال التفاصيل إلى فريق سورياكو، اضغط الزر أدناه. سيؤكد الفريق السعر والتوفر قبل اعتماد الطلب.</p>
+      <a class="btn btn-green" href="${url}" target="_blank" rel="noopener">إرسال الطلب عبر واتساب ↗</a>
+      <a class="btn btn-ghost" href="shop.html">العودة إلى المنتجات</a>
+    </div>`;
+    window.open(url,'_blank','noopener,noreferrer');
+    window.scrollTo({top:0,behavior:'smooth'});
   });
 }
 
 /* ---------- Home page ---------- */
 function initHome(){
-  const feat = document.getElementById('featuredGrid');
-  if(feat){
-    feat.innerHTML = getProducts().slice(0,4).map(productCard).join('');
-    bindAddButtons(feat); initTilt(feat);
-  }
-  const cats = document.getElementById('catGrid');
-  if(cats){
-    cats.innerHTML = CATEGORIES.map(c=>{
-      const n = getProducts().filter(p=>p.cat===c.id).length;
-      return `<a class="cat-card tilt" href="shop.html?cat=${c.id}"><img src="${c.img}" alt="${c.name}"><div class="info"><h3>${c.name}</h3><span>${n} منتج</span></div></a>`;
-    }).join('');
-    initTilt(cats);
+  const featured=document.getElementById('featuredGrid');
+  if(featured){featured.innerHTML=getProducts().slice(0,4).map(productCard).join('');bindAddButtons(featured);initTilt(featured);}
+  const categories=document.getElementById('catGrid');
+  if(categories){
+    categories.innerHTML=CATEGORIES.map(category=>{
+      const count=getProducts().filter(product=>product.cat===category.id).length;
+      return `<a class="cat-card tilt" href="shop.html?cat=${encodeURIComponent(category.id)}"><img src="${escapeHTML(category.img)}" alt="${escapeHTML(category.name)}"><div class="info"><h3>${escapeHTML(category.name)}</h3><span>${count} أصناف في الكتالوج</span></div></a>`;
+    }).join('');initTilt(categories);
   }
 }
